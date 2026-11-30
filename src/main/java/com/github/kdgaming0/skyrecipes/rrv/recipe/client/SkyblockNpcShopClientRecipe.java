@@ -13,6 +13,7 @@ import com.github.kdgaming0.skyrecipes.rrv.recipe.SkyblockIdAliases;
 import com.github.kdgaming0.skyrecipes.rrv.recipe.SkyblockRecipeCache;
 import com.github.kdgaming0.skyrecipes.rrv.recipe.type.SkyblockNpcShopRecipeType;
 import com.github.kdgaming0.skyrecipes.rrv.recipe.util.RecipeUiHelper;
+import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.AbstractWidget;
@@ -138,7 +139,7 @@ public class SkyblockNpcShopClientRecipe extends AbstractSkyblockClientRecipe im
 
     @Override
     public boolean handleClick(double relX, double relY, int button) {
-        if (button != 0 || !isOverNpc(relX, relY)) return false;
+        if (button != InputConstants.MOUSE_BUTTON_LEFT || !isOverNpc(relX, relY)) return false;
         return openOffers();
     }
 

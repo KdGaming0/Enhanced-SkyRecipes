@@ -41,8 +41,8 @@ public abstract class ClientConfigScreenMixin extends Screen {
                         Component.translatable("skyrecipes.midnightconfig.open_from_rrv"),
                         _ -> {
                             Minecraft client = Minecraft.getInstance();
-                            client.schedule(() -> client.setScreen(
-                                    MidnightConfig.getScreen(client.screen, "skyrecipes")
+                            client.schedule(() -> client.gui.setScreen(
+                                    MidnightConfig.getScreen(client.gui.screen(), "skyrecipes")
                             ));
                         })
                 .size(130, 20)

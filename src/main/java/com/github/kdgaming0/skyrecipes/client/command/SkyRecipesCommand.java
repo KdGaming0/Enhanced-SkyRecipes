@@ -266,7 +266,7 @@ public class SkyRecipesCommand {
 
         client.schedule(() -> {
             try {
-                client.setScreen(MidnightConfig.getScreen(client.screen, SkyRecipes.MOD_ID));
+                client.gui.setScreen(MidnightConfig.getScreen(client.gui.screen(), SkyRecipes.MOD_ID));
             } catch (Exception e) {
                 SkyRecipes.LOGGER.error("Failed to open config menu", e);
             }

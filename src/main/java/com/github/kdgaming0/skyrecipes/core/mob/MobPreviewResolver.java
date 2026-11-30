@@ -2,6 +2,7 @@ package com.github.kdgaming0.skyrecipes.core.mob;
 
 import com.github.kdgaming0.skyrecipes.core.registry.ConstantsRegistry;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityTypes;
 import org.jetbrains.annotations.Nullable;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -65,8 +66,8 @@ public final class MobPreviewResolver {
     @Nullable
     private static EntityType<?> resolveHorseKind(String horseKind) {
         return switch (horseKind.toLowerCase()) {
-            case "skeleton" -> EntityType.SKELETON_HORSE;
-            case "zombie" -> EntityType.ZOMBIE_HORSE;
+            case "skeleton" -> EntityTypes.SKELETON_HORSE;
+            case "zombie" -> EntityTypes.ZOMBIE_HORSE;
             default -> null;
         };
     }

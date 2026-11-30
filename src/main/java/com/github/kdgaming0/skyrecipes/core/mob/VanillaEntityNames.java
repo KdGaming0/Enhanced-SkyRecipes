@@ -3,6 +3,7 @@ package com.github.kdgaming0.skyrecipes.core.mob;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityTypes;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.HashMap;
@@ -20,17 +21,17 @@ public final class VanillaEntityNames {
     private static final Map<String, EntityType<?>> ALIASES = new HashMap<>();
 
     static {
-        alias("Mooshroom", EntityType.MOOSHROOM);
-        alias("CaveSpider", EntityType.CAVE_SPIDER);
-        alias("MagmaCube", EntityType.MAGMA_CUBE);
-        alias("GlowSquid", EntityType.GLOW_SQUID);
-        alias("Snowman", EntityType.SNOW_GOLEM);
-        alias("Eisengolem", EntityType.IRON_GOLEM);
-        alias("Pigman", EntityType.ZOMBIFIED_PIGLIN);
-        alias("SkeletonHorse", EntityType.SKELETON_HORSE);
-        alias("Dragon", EntityType.ENDER_DRAGON);
-        alias("Salmom", EntityType.SALMON);
-        alias("SiNelverfish", EntityType.SILVERFISH);
+        alias("Mooshroom", EntityTypes.MOOSHROOM);
+        alias("CaveSpider", EntityTypes.CAVE_SPIDER);
+        alias("MagmaCube", EntityTypes.MAGMA_CUBE);
+        alias("GlowSquid", EntityTypes.GLOW_SQUID);
+        alias("Snowman", EntityTypes.SNOW_GOLEM);
+        alias("Eisengolem", EntityTypes.IRON_GOLEM);
+        alias("Pigman", EntityTypes.ZOMBIFIED_PIGLIN);
+        alias("SkeletonHorse", EntityTypes.SKELETON_HORSE);
+        alias("Dragon", EntityTypes.ENDER_DRAGON);
+        alias("Salmom", EntityTypes.SALMON);
+        alias("SiNelverfish", EntityTypes.SILVERFISH);
     }
 
     private VanillaEntityNames() {

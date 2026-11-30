@@ -198,7 +198,7 @@ Recipe category visibility is managed natively by RRV through its **Recipe Categ
 
 ## Installation
 
-1. Install **Minecraft 26.1.x** with the **Fabric Loader**.
+1. Install **Minecraft 26.2 or 26.3** with the **Fabric Loader**.
 2. Download the latest `.jar` from [Modrinth](https://modrinth.com/mod/enhanced-skyrecipes).
 3. Also find and download the lates **[Fabric API](https://modrinth.com/mod/fabric-api)** and **[Reliable Recipe Viewer (RRV)](https://modrinth.com/mod/rrv)** jar and palce it in your `mods` folder. MidnightLib is bundled inside the SkyRecipes jar, so no separate download is needed.
 4. Launch the game. On first launch, SkyRecipes will download and compile the NEU repository in the background.

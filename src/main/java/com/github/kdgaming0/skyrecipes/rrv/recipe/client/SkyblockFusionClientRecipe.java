@@ -12,6 +12,7 @@ import com.github.kdgaming0.skyrecipes.rrv.recipe.AbstractSkyblockClientRecipe;
 import com.github.kdgaming0.skyrecipes.rrv.recipe.type.SkyblockFusionRecipeType;
 import com.github.kdgaming0.skyrecipes.rrv.recipe.util.ClientCommandSender;
 import com.github.kdgaming0.skyrecipes.rrv.recipe.util.RecipeUiHelper;
+import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.AbstractWidget;
@@ -19,7 +20,11 @@ import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
+//? if >=26.3 {
+/*import com.mojang.blaze3d.Blaze3D;
+*///?} else {
 import net.minecraft.util.Util;
+//?}
 import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.Nullable;
 import org.slf4j.Logger;
@@ -271,7 +276,7 @@ public class SkyblockFusionClientRecipe extends AbstractSkyblockClientRecipe {
      */
     @Override
     public boolean handleClick(double relX, double relY, int button) {
-        if (button != 0 && button != 1) return false;
+        if (button != InputConstants.MOUSE_BUTTON_LEFT && button != InputConstants.MOUSE_BUTTON_RIGHT) return false;
         int packed = pairs[page];
         int shardIdx = -1;
         if (isOverInput(relX, relY, INPUT_A_X)) {
@@ -283,7 +288,7 @@ public class SkyblockFusionClientRecipe extends AbstractSkyblockClientRecipe {
         ItemStack stack = context.stack(shardIdx);
         if (stack.isEmpty()) return false;
         ItemViewOverlay.INSTANCE.openRecipeView(stack,
-                button == 1 ? ActionType.INPUT : ActionType.RESULT);
+                button == InputConstants.MOUSE_BUTTON_RIGHT ? ActionType.INPUT : ActionType.RESULT);
         return true;
     }
 
@@ -336,7 +341,11 @@ public class SkyblockFusionClientRecipe extends AbstractSkyblockClientRecipe {
 
     private void openSkyShards() {
         try {
+            //? if >=26.3 {
+            /*Blaze3D.openUri(URI.create(SKYSHARDS_URL));
+            *///?} else {
             Util.getPlatform().openUri(URI.create(SKYSHARDS_URL));
+            //?}
         } catch (Exception e) {
             LOGGER.debug("Failed to open SkyShards URL", e);
         }

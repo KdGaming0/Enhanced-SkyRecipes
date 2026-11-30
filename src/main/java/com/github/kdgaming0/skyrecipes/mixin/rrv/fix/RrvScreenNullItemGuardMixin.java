@@ -42,7 +42,7 @@ public class RrvScreenNullItemGuardMixin {
             cancellable = true
     )
     private void skyrecipes$skipNullFakeItemOnRrvScreen(ItemStack stack, int x, int y, CallbackInfo ci) {
-        if (stack == null && Minecraft.getInstance().screen instanceof RecipeViewScreen) {
+        if (stack == null && Minecraft.getInstance().gui.screen() instanceof RecipeViewScreen) {
             ci.cancel();
         }
     }

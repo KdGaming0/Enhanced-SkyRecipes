@@ -10,9 +10,11 @@ SkyRecipes is a Fabric client mod for Minecraft that adds a SkyBlock recipe/item
 
 Uses **Stonecutter** (multi-Minecraft-version Gradle plugin) + **Loom**. Don't run plain `./gradlew build` from repo root for iteration — Stonecutter manages per-version subprojects under `versions/<mc_version>/`.
 
-- `./gradlew :26.1:build` — build the active version (currently only `26.1` is configured in `stonecutter.gradle.kts`'s `releaseVersions`)
-- `./gradlew :26.1:runClient` — launch a dev client (shared `run/` dir across versions)
-- `./gradlew :26.1:compileJava` — quick compile check while iterating
+- Versions: `26.2` and `26.3` (`settings.gradle.kts`, `releaseVersions` in `stonecutter.gradle.kts`). Source is committed in the `26.2` (VCS) form; version-specific code uses inline `//? if >=26.3 {` conditions.
+- `./gradlew :<ver>:build` — build one version (e.g. `:26.3:build`)
+- `./gradlew :<ver>:runClient` — launch a dev client (shared `run/` dir across versions)
+- `./gradlew :<ver>:compileJava` — quick compile check while iterating
+- 26.3 renumbered mouse buttons (left 1, right 3): compare `button()` against `InputConstants.MOUSE_BUTTON_*`, never literals.
 - `./gradlew publishToAllPlatforms` — publish all release versions to Modrinth + CurseForge sequentially (requires `MODRINTH_TOKEN`/`CURSEFORGE_TOKEN` env vars; dry-runs without them)
 - Central version/dependency config lives in `stonecutter.properties.toml` (mod version, per-MC-version dependency versions) and `gradle.properties` (Gradle-only options, publish IDs). Bump `mod.version` in `stonecutter.properties.toml` when changing anything user-facing.
 - There is no test suite in this repo — verify changes by compiling and, for UI/recipe changes, running the dev client.

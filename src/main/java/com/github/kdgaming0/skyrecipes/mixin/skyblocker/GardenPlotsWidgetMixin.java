@@ -42,7 +42,7 @@ public class GardenPlotsWidgetMixin {
             GardenPlotsWidget self = (GardenPlotsWidget) (Object) this;
             skyrecipes$updateBlocking(self);
 
-            Screen screen = Minecraft.getInstance().screen;
+            Screen screen = Minecraft.getInstance().gui.screen();
             if (screen != null) {
                 ScreenEvents.remove(screen).register(_ ->
                         OverlayManager.INSTANCE.removeExclusionArea(SKYRECIPES$GARDEN_PLOTS_ID, true)

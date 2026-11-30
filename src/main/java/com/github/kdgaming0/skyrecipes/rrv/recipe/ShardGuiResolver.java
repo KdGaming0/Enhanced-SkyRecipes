@@ -112,7 +112,7 @@ public final class ShardGuiResolver {
      */
     public static String resolveCurrent(ItemStack stack) {
         Minecraft client = Minecraft.getInstance();
-        return client == null ? null : resolve(stack, client.screen);
+        return client == null ? null : resolve(stack, client.gui.screen());
     }
 
     /**

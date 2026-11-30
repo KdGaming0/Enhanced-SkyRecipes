@@ -32,7 +32,7 @@ public final class RecipeViewOpener {
         LocalPlayer player = Minecraft.getInstance().player;
         if (player == null) return;
 
-        Screen current = Minecraft.getInstance().screen;
+        Screen current = Minecraft.getInstance().gui.screen();
         Screen parent = current;
         ArrayList<RecipeViewMenu> viewHistory = new ArrayList<>();
 
@@ -45,7 +45,7 @@ public final class RecipeViewOpener {
                 ? cs.getMenu().containerId
                 : 0;
 
-        Minecraft.getInstance().setScreen(new RecipeViewScreen(
+        Minecraft.getInstance().gui.setScreen(new RecipeViewScreen(
                 new RecipeViewMenu(
                         parent, containerId, player.getInventory(),
                         List.copyOf(recipes), ItemStack.EMPTY, ActionType.ANY, viewHistory),

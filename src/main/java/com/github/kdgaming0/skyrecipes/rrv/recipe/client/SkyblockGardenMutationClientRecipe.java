@@ -24,7 +24,11 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
+//? if >=26.3 {
+/*import com.mojang.blaze3d.Blaze3D;
+*///?} else {
 import net.minecraft.util.Util;
+//?}
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.CustomData;
@@ -443,7 +447,11 @@ public class SkyblockGardenMutationClientRecipe extends AbstractSkyblockClientRe
     private void openSkyMutations() {
         try {
             URI uri = new URI("https", "skymutations.eu", "/wiki/" + mutation.name(), null);
+            //? if >=26.3 {
+            /*Blaze3D.openUri(uri);
+            *///?} else {
             Util.getPlatform().openUri(uri);
+            //?}
         } catch (Exception e) {
             LOGGER.debug("Failed to open SkyMutations URL", e);
         }

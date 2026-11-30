@@ -2,31 +2,31 @@
 mod.id = "skyrecipes"
 mod.name = "SkyRecipes"
 mod.group = "com.github.kdgaming0"
-mod.version = "0.5.13"
+mod.version = "0.6.0"
 
-deps.fabric_loader = "0.19.3"
-loomx.loom_version = "1.17-SNAPSHOT"
-
-["26.1"]
-mod.mc_compat = "~26.1"
-mod.mc_releases = ["26.1", "26.1.1", "26.1.2"]
-
-deps.fabric_api = "0.155.2+26.1.2"
-deps.midnightlib_version = "1.9.3+26.1-fabric"
-deps.hm_api_version = "1.0.3+26.1"
-deps.modmenu_version = "18.0.0-beta.1"
-deps.rrv_version = "8.10.9+26.1.2"
-deps.skyblocker_version = "v6.9.1+26.1.2"
-deps.rpc_version="1.2.7"
+deps.fabric_loader = "0.20.1"
+loomx.loom_version = "1.19-SNAPSHOT"
 
 ["26.2"]
 mod.mc_compat = "~26.2"
 mod.mc_releases = ["26.2"]
 
-deps.fabric_api = "0.158.0+26.2"
-deps.midnightlib_version = "1.9.3+26.2-fabric"
+deps.fabric_api = "0.161.0+26.2"
+deps.midnightlib_version = "1.10.0+26.2-fabric"
 deps.hm_api_version = "1.0.4+26.2"
-deps.modmenu_version = "20.0.1"
-deps.rrv_version = "8.10.9+26.2"
-deps.skyblocker_version = "v6.9.1+26.2"
-deps.rpc_version="1.2.7"
+deps.modmenu_version = "20.0.4"
+deps.rrv_version = "8.11.3+26.2"
+deps.skyblocker_version = "v6.11.0+26.2"
+deps.rpc_version="IM1rEA8n" # 1.3.0-fabric for 26.1–26.3; the version number is shared with the 1.21 build, so pin the ID
+
+["26.3"]
+mod.mc_compat = "~26.3"
+mod.mc_releases = ["26.3"]
+
+deps.fabric_api = "0.167.0+26.3"
+deps.midnightlib_version = "1.10.0+26.3-fabric"
+deps.hm_api_version = "1.0.5+26.3"
+deps.modmenu_version = "21.0.2"
+deps.rrv_version = "8.11.3+26.3"
+deps.skyblocker_version = "v6.12.0-beta.1+26.3"
+deps.rpc_version="IM1rEA8n" # 1.3.0-fabric for 26.1–26.3; the version number is shared with the 1.21 build, so pin the ID

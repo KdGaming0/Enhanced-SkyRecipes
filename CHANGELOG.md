@@ -1,3 +1,9 @@
+# 0.6.0
+
+## Compatibility
+- Added support for Minecraft 26.3.
+- Dropped support for Minecraft 26.1. SkyRecipes now supports Minecraft 26.2 and 26.3.
+
 # 0.5.13
 
 ## Improvements

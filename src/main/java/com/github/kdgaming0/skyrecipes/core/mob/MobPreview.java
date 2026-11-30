@@ -1,6 +1,7 @@
 package com.github.kdgaming0.skyrecipes.core.mob;
 
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityTypes;
 import org.jetbrains.annotations.Nullable;
 
 /**

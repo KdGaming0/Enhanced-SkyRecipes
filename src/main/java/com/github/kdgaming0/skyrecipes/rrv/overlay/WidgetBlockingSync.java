@@ -77,7 +77,7 @@ public final class WidgetBlockingSync {
      */
     public static void install(AbstractWidget widget, Identifier id) {
         if (broken) return;
-        Screen screen = Minecraft.getInstance().screen;
+        Screen screen = Minecraft.getInstance().gui.screen();
         if (screen == null) return;
         install(screen, new WidgetBlockingSync(widget, id));
     }

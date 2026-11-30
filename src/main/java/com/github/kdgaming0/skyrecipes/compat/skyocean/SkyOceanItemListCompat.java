@@ -42,7 +42,7 @@ public final class SkyOceanItemListCompat {
                 }
 
                 try {
-                    Screen screen = Minecraft.getInstance().screen;
+                    Screen screen = Minecraft.getInstance().gui.screen();
                     if (screen != null) {
                         postHoveredItem(screen, slot.getStack(), event);
                     }

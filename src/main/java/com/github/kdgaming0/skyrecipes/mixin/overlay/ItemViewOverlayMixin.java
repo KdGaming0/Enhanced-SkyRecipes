@@ -436,7 +436,7 @@ public class ItemViewOverlayMixin implements CalculatorSessionOwner {
         ScreenEvents.remove(screen).register(_ -> Minecraft.getInstance().schedule(() -> {
             Minecraft client = Minecraft.getInstance();
             if (SkyRecipesConfig.rememberSearchBetweenMenus
-                    || client.screen instanceof AbstractContainerScreen<?>) {
+                    || client.gui.screen() instanceof AbstractContainerScreen<?>) {
                 return;
             }
             if (ItemViewOverlay.INSTANCE instanceof CalculatorSessionOwner owner) {

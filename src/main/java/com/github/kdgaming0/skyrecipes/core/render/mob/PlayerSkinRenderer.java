@@ -4,13 +4,8 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.model.geom.EntityModelSet;
 import net.minecraft.client.model.geom.ModelLayers;
-//? if >=26.2 {
-/*import net.minecraft.client.model.Model;
+import net.minecraft.client.model.Model;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
-*///?} else {
-import net.minecraft.client.model.player.PlayerModel;
- 
-//?}
 import net.minecraft.resources.Identifier;
 import org.jetbrains.annotations.Nullable;
 import org.slf4j.Logger;
@@ -29,12 +24,7 @@ public final class PlayerSkinRenderer {
     private static final float PIVOT_Y = -1.0625f;
 
     @Nullable
-            //? if >=26.2 {
-    /*private static Model.Simple cachedPlayerModel;
-    *///?} else {
-    private static PlayerModel cachedPlayerModel;
-     
-    //?}
+    private static Model.Simple cachedPlayerModel;
     @Nullable
     private static EntityModelSet cachedModelSource;
     private static boolean playerModelLookupFailed;
@@ -58,12 +48,7 @@ public final class PlayerSkinRenderer {
                               int x, int y, int width, int height, float rotationY) {
         if (texture == null) return;
 
-        //? if >=26.2 {
-        /*Model.Simple model = getPlayerModel();
-        *///?} else {
-        PlayerModel model = getPlayerModel();
-         
-        //?}
+        Model.Simple model = getPlayerModel();
         if (model == null) return;
 
         float scale = 0.97f * height / 2.125f;
@@ -72,12 +57,7 @@ public final class PlayerSkinRenderer {
     }
 
     @Nullable
-            //? if >=26.2 {
-    /*public static Model.Simple getPlayerModel() {
-        *///?} else {
-        public static PlayerModel getPlayerModel() {
-         
-        //?}
+    public static Model.Simple getPlayerModel() {
         EntityModelSet models = Minecraft.getInstance().getEntityModels();
         // A resource reload replaces the EntityModelSet instance — rebake against the new one.
         if (models != cachedModelSource) {
@@ -89,12 +69,7 @@ public final class PlayerSkinRenderer {
         if (playerModelLookupFailed) return null;
 
         try {
-            //? if >=26.2 {
-            /*cachedPlayerModel = new Model.Simple(models.bakeLayer(ModelLayers.PLAYER), RenderTypes::entityTranslucent);
-            *///?} else {
-            cachedPlayerModel = new PlayerModel(models.bakeLayer(ModelLayers.PLAYER), false);
-             
-            //?}
+            cachedPlayerModel = new Model.Simple(models.bakeLayer(ModelLayers.PLAYER), RenderTypes::entityTranslucent);
             return cachedPlayerModel;
         } catch (Exception e) {
             playerModelLookupFailed = true;

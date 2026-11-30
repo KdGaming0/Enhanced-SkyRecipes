@@ -8,6 +8,7 @@ import cc.cassian.rrv.common.overlay.itemlist.view.ItemViewOverlay;
 import com.github.kdgaming0.skyrecipes.SkyRecipes;
 import de.hysky.skyblocker.skyblock.museum.MuseumManager;
 import net.fabricmc.fabric.api.client.screen.v1.ScreenEvents;
+import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.KeyEvent;
@@ -54,7 +55,7 @@ public class MuseumManagerMixin {
                     self.getHeight()
             ));
 
-            Screen screen = Minecraft.getInstance().screen;
+            Screen screen = Minecraft.getInstance().gui.screen();
             if (screen != null) {
                 ScreenEvents.remove(screen).register(_ ->
                         OverlayManager.INSTANCE.removeExclusionArea(SKYRECIPES$MUSEUM_ID, true)
@@ -90,11 +91,11 @@ public class MuseumManagerMixin {
                                            CallbackInfoReturnable<Boolean> cir) {
         if (skyrecipes$broken || cir.getReturnValueZ()) return;
         try {
-            ActionType action = switch (event.button()) {
-                case 0 -> ActionType.RESULT;
-                case 1 -> ActionType.INPUT;
-                default -> null;
-            };
+            // InputConstants, not literals: 26.3 renumbered the mouse buttons (left 0 -> 1, right 1 -> 3).
+            int button = event.button();
+            ActionType action = button == InputConstants.MOUSE_BUTTON_LEFT ? ActionType.RESULT
+                    : button == InputConstants.MOUSE_BUTTON_RIGHT ? ActionType.INPUT
+                    : null;
             if (action != null && skyrecipes$openForFocused(action)) {
                 cir.setReturnValue(true);
             }
