@@ -57,14 +57,19 @@ public class RecipeViewScreenKeybindMixin {
     private static ItemStack skyrecipes$hoveredWorkstationStack(RecipeViewScreen screen) {
         if (!skyrecipes$workstationFieldResolved) {
             skyrecipes$workstationFieldResolved = true;
-            try {
-                Field field = RecipeViewScreen.class.getDeclaredField("workstationSlot");
-                if (field.trySetAccessible()) {
-                    skyrecipes$workstationField = field;
+            // RRV 9 holds a list ("workstationSlots"); RRV 8 held a single "workstationSlot".
+            for (String name : new String[]{"workstationSlots", "workstationSlot"}) {
+                try {
+                    Field field = RecipeViewScreen.class.getDeclaredField(name);
+                    if (field.trySetAccessible()) {
+                        skyrecipes$workstationField = field;
+                    }
+                    break;
+                } catch (ReflectiveOperationException | SecurityException ignored) {
+                    // Try the next name.
                 }
-            } catch (ReflectiveOperationException | SecurityException ignored) {
-                // The footer slot is optional; central and overlay items still work.
             }
+            // The footer slot is optional; central and overlay items still work.
         }
 
         Field field = skyrecipes$workstationField;
@@ -76,6 +81,13 @@ public class RecipeViewScreenKeybindMixin {
             Object value = field.get(screen);
             if (value instanceof ItemSlot slot && slot.isHovered()) {
                 return slot.getStack();
+            }
+            if (value instanceof Iterable<?> slots) {
+                for (Object entry : slots) {
+                    if (entry instanceof ItemSlot workstation && workstation.isHovered()) {
+                        return workstation.getStack();
+                    }
+                }
             }
         } catch (IllegalAccessException ignored) {
             skyrecipes$workstationField = null;

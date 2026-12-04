@@ -19,7 +19,7 @@ import java.util.concurrent.ConcurrentMap;
  * <p><b>Correctness.</b> The verdict depends on two things, and both invalidation channels
  * are covered:</p>
  * <ul>
- *   <li>The four {@code ItemView} exclusion collections, which are <b>append-only</b> — the
+ *   <li>The three {@code ItemView} exclusion collections, which are <b>append-only</b> — the
  *       class exposes {@code excludeX} adders and no remove or clear path. Their combined
  *       size is therefore a complete change signature, checked by the caller on every lookup
  *       via {@link #checkSignature(int)}.</li>

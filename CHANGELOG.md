@@ -1,3 +1,14 @@
+# 0.6.1
+
+## Compatibility
+- SkyRecipes now requires Reliable Recipe Viewer 9.0.0 or newer. RRV 8 is no longer supported.
+
+## Fixes
+- Fixed a startup crash with Reliable Recipe Viewer 9.0.0.
+- SkyBlock search (lore, stats, rarity, type and category buttons) works with RRV 9 instead of only matching item names.
+- Kat upgrade recipes update their pet, output and coin slots correctly with RRV 9, and the chosen level no longer snaps back a second later.
+- The recipe and wiki lookup keys work again on the crafting stations shown below a recipe.
+
 # 0.6.0
 
 ## Compatibility

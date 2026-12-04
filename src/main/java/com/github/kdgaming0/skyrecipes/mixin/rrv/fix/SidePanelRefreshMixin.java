@@ -1,5 +1,6 @@
 package com.github.kdgaming0.skyrecipes.mixin.rrv.fix;
 
+import cc.cassian.rrv.api.recipe.ItemView;
 import cc.cassian.rrv.client.util.RRVClientUtil;
 import cc.cassian.rrv.common.config.Configs;
 import cc.cassian.rrv.common.config.options.SidePanel;
@@ -22,9 +23,16 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
+import java.util.ArrayList;
 import java.util.List;
 
-/** Compute replacements privately and publish only the newest completed sidebar on the client. */
+/**
+ * Compute replacements privately and publish only the newest completed sidebar on the client.
+ *
+ * <p>RRV 9 renamed the refresh entry point to {@code updateDisplayedItems(Reason)};
+ * {@code updateSidePanelIndex} survives only as a wrapper that RRV itself no longer calls,
+ * so the hook targets the new method (which the wrapper also reaches).</p>
+ */
 @Mixin(value = SidePanelOverlay.class, remap = false)
 public abstract class SidePanelRefreshMixin extends AbstractRrvItemListOverlay {
     @Unique private LatestTaskRunner<Refresh, Result> skyrecipes$refresh;
@@ -35,7 +43,8 @@ public abstract class SidePanelRefreshMixin extends AbstractRrvItemListOverlay {
     @Shadow
     private static boolean isRecipeViewScreen(Screen screen) { throw new AssertionError(); }
 
-    @Inject(method = "updateSidePanelIndex", at = @At("HEAD"), cancellable = true)
+    @Inject(method = "updateDisplayedItems(Lcc/cassian/rrv/common/overlay/itemlist/panel/SidePanelOverlay$Reason;)V",
+            at = @At("HEAD"), cancellable = true)
     private void skyrecipes$requestRefresh(SidePanelOverlay.Reason reason, CallbackInfo ci) {
         Minecraft.getInstance().execute(() -> skyrecipes$submitRefresh(reason));
         ci.cancel();
@@ -62,7 +71,10 @@ public abstract class SidePanelRefreshMixin extends AbstractRrvItemListOverlay {
                                 || request.panel() != Configs.CLIENT_SETTINGS.getSidePanel()
                                 || !request.query().equals(ItemViewOverlay.INSTANCE.getCurrentQuery())) return;
                         skyrecipes$rebuildCraftables = false;
-                        availableItems = result.items();
+                        // RRV 9 drops excluded stacks from the side panel too.
+                        List<ItemStack> items = new ArrayList<>(result.items());
+                        items.removeIf(ItemView::isExcludedItem);
+                        availableItems = List.copyOf(items);
                         updateSlots();
                     }, failure -> SkyRecipes.LOGGER.error("RRV side panel refresh failed", failure));
         }

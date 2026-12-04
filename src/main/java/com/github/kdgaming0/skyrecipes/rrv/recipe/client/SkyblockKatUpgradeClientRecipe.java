@@ -19,6 +19,8 @@ import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
+import net.minecraft.world.Container;
+import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.CustomData;
@@ -97,6 +99,16 @@ public class SkyblockKatUpgradeClientRecipe extends AbstractSkyblockClientRecipe
     @Nullable
     private RecipeViewScreen screenRef;
 
+    // The slot contents RRV was last given. RRV 9 builds them once per page and re-reads them
+    // every slot-cycle tick (RRV 8 re-ran bindSlots each tick), so a level change has to be
+    // written into these or it is reverted about a second later.
+    @Nullable
+    private SlotContent inputContent;
+    @Nullable
+    private SlotContent coinContent;
+    @Nullable
+    private SlotContent outputContent;
+
     public SkyblockKatUpgradeClientRecipe(Identifier id,
                                           NeuItem inputItem, ItemStack input,
                                           NeuItem outputItem, ItemStack output,
@@ -131,14 +143,17 @@ public class SkyblockKatUpgradeClientRecipe extends AbstractSkyblockClientRecipe
 
     @Override
     public void bindSlots(RecipeViewMenu.SlotFillContext ctx) {
-        ctx.bindSlot(0, SlotContent.of(input));
+        inputContent = SlotContent.of(input);
+        coinContent = SlotContent.of(coinStack);
+        outputContent = SlotContent.of(output);
+        ctx.bindSlot(0, inputContent);
         // Coin always occupies slot 1 (top-left of material grid)
-        ctx.bindSlot(COIN_SLOT_INDEX, SlotContent.of(coinStack));
+        ctx.bindSlot(COIN_SLOT_INDEX, coinContent);
         // Materials fill slots 2+
         for (int i = 0; i < itemCosts.size() && i < 5; i++) {
             ctx.bindSlot(2 + i, SlotContent.of(itemCosts.get(i)));
         }
-        ctx.bindSlot(7, SlotContent.of(output));
+        ctx.bindSlot(7, outputContent);
     }
 
     @Override
@@ -231,6 +246,24 @@ public class SkyblockKatUpgradeClientRecipe extends AbstractSkyblockClientRecipe
         }
         coinStack = buildCoinStack(petLevel);
         coinLabel = buildCoinLabel(petLevel);
+        replaceContent(inputContent, input);
+        replaceContent(coinContent, coinStack);
+        replaceContent(outputContent, output);
+    }
+
+    /** Swaps the single stack held by a bound slot content, so RRV's slot ticks show it. */
+    private static void replaceContent(@Nullable SlotContent content, ItemStack stack) {
+        if (content == null || stack == null) return;
+        try {
+            List<ItemStack> stacks = content.getValidContents();
+            if (stacks.isEmpty()) {
+                stacks.add(stack.copy());
+            } else {
+                stacks.set(0, stack.copy());
+            }
+        } catch (UnsupportedOperationException ignored) {
+            // Immutable on this RRV version; updateSlotItems still refreshes the visible slots.
+        }
     }
 
     private ItemStack rebuildStack(NeuItem neuItem, int level) {
@@ -295,12 +328,14 @@ public class SkyblockKatUpgradeClientRecipe extends AbstractSkyblockClientRecipe
         }
         if (recipeIndex < 0) return;
 
-        int slotCount = getType().getSlotCount();
-        var container = menu.getViewContainer();
-        int base = recipeIndex * slotCount;
-        container.setItem(base, input);
-        container.setItem(base + 7, output);
-        container.setItem(base + COIN_SLOT_INDEX, coinStack);
+        // RRV 9 gives every displayed recipe its own container, indexed by the recipe's own
+        // slot ids; the single shared container (offset by recipeIndex * slotCount) is gone.
+        List<Slot> slots = menu.getSlotsByRecipe().get(recipeIndex);
+        if (slots == null || slots.isEmpty()) return;
+        Container container = slots.getFirst().container;
+        container.setItem(0, input);
+        container.setItem(7, output);
+        container.setItem(COIN_SLOT_INDEX, coinStack);
     }
 
     private int computeOutputLevel(int inputLevel) {
