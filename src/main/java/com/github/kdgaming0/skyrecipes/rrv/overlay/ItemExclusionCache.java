@@ -1,8 +1,10 @@
 package com.github.kdgaming0.skyrecipes.rrv.overlay;
 
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ConcurrentMap;
 
 /**
@@ -40,6 +42,16 @@ public final class ItemExclusionCache {
     private static final ConcurrentMap<ItemStack, Boolean> VERDICTS =
             new com.google.common.collect.MapMaker().weakKeys().makeMap();
 
+    /**
+     * Per-{@code Item} memo of {@code ItemView.isExcludedItem(Item)}. RRV 9 builds
+     * {@code item.getDefaultInstance()} and a fresh {@code ItemStackTemplate} for every exclusion
+     * predicate on every call, and other mods hook the {@code ItemStack} constructor (SkyBlock
+     * API does real work there), so a cold pass over the ~9k-stack index froze the client for
+     * ~700 ms on the first inventory open after each server switch. SkyBlock stacks share a few
+     * hundred base items, so this memo makes that pass cheap. Items are registry singletons.
+     */
+    private static final ConcurrentMap<Item, Boolean> ITEM_VERDICTS = new ConcurrentHashMap<>();
+
     /** Combined size of the exclusion collections the cached verdicts were computed against. */
     private static volatile int signature = -1;
 
@@ -49,6 +61,7 @@ public final class ItemExclusionCache {
     /** Drops every cached verdict. Called from RRV's {@code ItemFilters.clearCaches()}. */
     public static void invalidate() {
         VERDICTS.clear();
+        ITEM_VERDICTS.clear();
         signature = -1;
     }
 
@@ -61,6 +74,7 @@ public final class ItemExclusionCache {
     public static boolean checkSignature(int currentSignature) {
         if (currentSignature != signature) {
             VERDICTS.clear();
+            ITEM_VERDICTS.clear();
             signature = currentSignature;
             return false;
         }
@@ -76,6 +90,17 @@ public final class ItemExclusionCache {
         // RRV excludes null stacks; they must never become keys in the memo.
         if (stack != null) {
             VERDICTS.put(stack, excluded);
+        }
+    }
+
+    @Nullable
+    public static Boolean getForItem(@Nullable Item item) {
+        return item == null ? null : ITEM_VERDICTS.get(item);
+    }
+
+    public static void putForItem(@Nullable Item item, boolean excluded) {
+        if (item != null) {
+            ITEM_VERDICTS.put(item, excluded);
         }
     }
 }

@@ -2,6 +2,7 @@ package com.github.kdgaming0.skyrecipes.mixin.overlay;
 
 import cc.cassian.rrv.api.recipe.ItemView;
 import com.github.kdgaming0.skyrecipes.rrv.overlay.ItemExclusionCache;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
@@ -77,5 +78,40 @@ public class ItemViewExclusionCacheMixin {
     private static void skyrecipes$storeVerdict(ItemStack stack,
                                                 CallbackInfoReturnable<Boolean> cir) {
         ItemExclusionCache.put(stack, cir.getReturnValueZ());
+    }
+
+    /**
+     * Same memo for {@code isExcludedItem(Item)}, which RRV 9 reaches on every stack-level miss
+     * and which allocates a default stack per exclusion predicate (see
+     * {@code ItemExclusionCache.ITEM_VERDICTS}).
+     */
+    @Inject(
+            method = "isExcludedItem(Lnet/minecraft/world/item/Item;)Z",
+            at = @At("HEAD"),
+            cancellable = true,
+            require = 0
+    )
+    private static void skyrecipes$serveCachedItemVerdict(Item item,
+                                                          CallbackInfoReturnable<Boolean> cir) {
+        if (item == null) {
+            return;
+        }
+        if (!ItemExclusionCache.checkSignature(skyrecipes$exclusionSignature())) {
+            return;
+        }
+        Boolean cached = ItemExclusionCache.getForItem(item);
+        if (cached != null) {
+            cir.setReturnValue(cached);
+        }
+    }
+
+    @Inject(
+            method = "isExcludedItem(Lnet/minecraft/world/item/Item;)Z",
+            at = @At("RETURN"),
+            require = 0
+    )
+    private static void skyrecipes$storeItemVerdict(Item item,
+                                                    CallbackInfoReturnable<Boolean> cir) {
+        ItemExclusionCache.putForItem(item, cir.getReturnValueZ());
     }
 }

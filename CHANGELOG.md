@@ -8,6 +8,7 @@
 - SkyBlock search (lore, stats, rarity, type and category buttons) works with RRV 9 instead of only matching item names.
 - Kat upgrade recipes update their pet, output and coin slots correctly with RRV 9, and the chosen level no longer snaps back a second later.
 - The recipe and wiki lookup keys work again on the crafting stations shown below a recipe.
+- Fixed a freeze when opening the inventory for the first time after switching servers.
 
 # 0.6.0
 
