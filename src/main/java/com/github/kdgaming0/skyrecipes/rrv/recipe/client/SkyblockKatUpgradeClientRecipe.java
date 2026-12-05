@@ -2,6 +2,7 @@ package com.github.kdgaming0.skyrecipes.rrv.recipe.client;
 
 import cc.cassian.rrv.api.recipe.ReliableClientRecipe;
 import cc.cassian.rrv.api.recipe.ReliableClientRecipeType;
+import cc.cassian.rrv.api.recipe.SlotPlacementDefinition;
 import cc.cassian.rrv.common.recipe.inventory.RecipeViewMenu;
 import cc.cassian.rrv.common.recipe.inventory.RecipeViewScreen;
 import cc.cassian.rrv.common.recipe.inventory.SlotContent;
@@ -96,6 +97,9 @@ public class SkyblockKatUpgradeClientRecipe extends AbstractSkyblockClientRecipe
     private PetLevelSlider levelSlider;
     @Nullable
     private RecipeViewScreen screenRef;
+    /** RRV's slot contents for this recipe on the current page; see {@link #addSlots}. */
+    @Nullable
+    private SlotPlacementDefinition slotDefinition;
 
     public SkyblockKatUpgradeClientRecipe(Identifier id,
                                           NeuItem inputItem, ItemStack input,
@@ -141,6 +145,17 @@ public class SkyblockKatUpgradeClientRecipe extends AbstractSkyblockClientRecipe
         ctx.bindSlot(7, SlotContent.of(output));
     }
 
+    /**
+     * Captures the placement definition RRV builds for this recipe on each page build.
+     * RRV 9 periodically re-fills every slot from {@link SlotPlacementDefinition#getContents()},
+     * so slider changes must be written there too or they revert on the next refresh.
+     */
+    @Override
+    public void addSlots(SlotPlacementDefinition def) {
+        super.addSlots(def);
+        this.slotDefinition = def;
+    }
+
     @Override
     public List<SlotContent> getIngredients() {
         List<SlotContent> list = new ArrayList<>();
@@ -168,6 +183,7 @@ public class SkyblockKatUpgradeClientRecipe extends AbstractSkyblockClientRecipe
         super.fadeRecipe();
         levelSlider = null;
         screenRef = null;
+        slotDefinition = null;
     }
 
     @Override
@@ -284,6 +300,14 @@ public class SkyblockKatUpgradeClientRecipe extends AbstractSkyblockClientRecipe
     // -----------------------------------------------------------------
 
     private void updateSlotItems(RecipeViewScreen screen) {
+        // Update RRV's stored slot contents so its periodic slot refresh keeps the new level.
+        if (slotDefinition != null) {
+            var contents = slotDefinition.getContents();
+            contents.put(0, SlotContent.of(input));
+            contents.put(7, SlotContent.of(output));
+            contents.put(COIN_SLOT_INDEX, SlotContent.of(coinStack));
+        }
+
         RecipeViewMenu menu = screen.getMenu();
         List<ReliableClientRecipe> display = menu.getCurrentDisplay();
         int recipeIndex = -1;

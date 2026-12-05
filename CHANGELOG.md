@@ -1,3 +1,8 @@
+# 0.6.2
+
+## Fixes
+- Fixed the Kat Upgrade level slider: pets no longer jump back to their original level a second after you move it.
+
 # 0.6.1
 
 ## Compatibility
