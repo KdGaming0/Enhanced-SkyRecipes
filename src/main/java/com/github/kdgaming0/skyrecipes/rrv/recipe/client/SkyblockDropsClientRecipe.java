@@ -176,7 +176,8 @@ public class SkyblockDropsClientRecipe extends AbstractSkyblockClientRecipe {
             }
         }
         if (chanceModifiers != null) {
-            for (int i = 0; i < chanceModifiers.length; i++) {
+            // RRV 9's bindSlots bridge throws for slot ids the type never placed.
+            for (int i = 0; i < chanceModifiers.length && i < getType().getSlotCount(); i++) {
                 RecipeViewMenu.AdditionalStackModifier mod = chanceModifiers[i];
                 if (mod != null) ctx.addAdditionalStackModifier(i, mod);
             }

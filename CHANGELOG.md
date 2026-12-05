@@ -1,3 +1,8 @@
+# 0.6.1
+
+## Compatibility
+- SkyRecipes now supports Reliable Recipe Viewer 9.0, which is now required.
+
 # 0.6.0
 
 ## Compatibility

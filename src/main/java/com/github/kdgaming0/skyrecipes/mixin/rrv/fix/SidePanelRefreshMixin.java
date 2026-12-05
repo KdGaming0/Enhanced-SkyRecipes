@@ -35,7 +35,10 @@ public abstract class SidePanelRefreshMixin extends AbstractRrvItemListOverlay {
     @Shadow
     private static boolean isRecipeViewScreen(Screen screen) { throw new AssertionError(); }
 
-    @Inject(method = "updateSidePanelIndex", at = @At("HEAD"), cancellable = true)
+    // RRV 9 routes every side-panel refresh (search, screen change, buttons, slot clicks) here;
+    // updateSidePanelIndex and the no-arg overload both delegate to it.
+    @Inject(method = "updateDisplayedItems(Lcc/cassian/rrv/common/overlay/itemlist/panel/SidePanelOverlay$Reason;)V",
+            at = @At("HEAD"), cancellable = true)
     private void skyrecipes$requestRefresh(SidePanelOverlay.Reason reason, CallbackInfo ci) {
         Minecraft.getInstance().execute(() -> skyrecipes$submitRefresh(reason));
         ci.cancel();

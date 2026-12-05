@@ -2,6 +2,7 @@ package com.github.kdgaming0.skyrecipes.mixin.rrv.fix;
 
 import cc.cassian.rrv.common.overlay.itemlist.AbstractRrvItemListOverlay;
 import cc.cassian.rrv.common.overlay.itemlist.panel.SidePanelOverlay;
+import cc.cassian.rrv.common.overlay.itemlist.view.ItemFilters;
 import cc.cassian.rrv.common.overlay.itemlist.view.ItemViewOverlay;
 import com.github.kdgaming0.skyrecipes.SkyRecipes;
 import com.github.kdgaming0.skyrecipes.core.util.LatestTaskRunner;
@@ -14,36 +15,40 @@ import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import java.util.List;
 
-/** Keeps RRV's query HEAD/TAIL hooks, replacing only its unsafe worker dispatch. */
+/**
+ * Replaces RRV 9's item search with SkyRecipes' search pipeline ({@link ItemViewSearch}).
+ *
+ * <p>RRV 9's {@code updateQuery} records the query on the client thread and calls the private
+ * {@code startSearch}. That either builds the item index asynchronously (when
+ * {@code ItemFilters.needsCache()}; RRV calls {@code updateQuery} again when it is published) or
+ * runs RRV's own name search ({@code DefaultSearch}), which bypasses the SkyBlock search index
+ * and snapshots every display name on the client thread. Index builds stay RRV's; every other
+ * search runs here, newest-wins, off the client thread.</p>
+ */
 @Mixin(value = ItemViewOverlay.class, remap = false)
 public abstract class ItemViewSearchThreadingMixin extends AbstractRrvItemListOverlay {
     @Shadow private String currentQuery;
-    @Unique private LatestTaskRunner<String, List<ItemStack>> skyrecipes$search;
+    // RRV 9 drives prefix-filter highlighting and stack-group search from the published query.
+    @Shadow private String displayedQuery;
+    @Unique private LatestTaskRunner<String, Result> skyrecipes$search;
     @Unique private boolean skyrecipes$refreshSidePanel;
 
     protected ItemViewSearchThreadingMixin() { super(-1, -1, -1, -1); }
 
-    // RRV 8.10.4 routes dispatch through its configurable executor helper.
-    @Redirect(method = "updateQuery", at = @At(value = "INVOKE",
-            target = "Lcc/cassian/rrv/common/recipe/util/RrvUtil;execute(Ljava/lang/Runnable;)V"))
-    private void skyrecipes$submitSearch(Runnable original, String query) {
-        // The original method increments this before dispatch; our search leaves the last
-        // complete UI usable while working and never mutates the slot lists from a worker.
-        slotUpdaters--;
-        Minecraft.getInstance().execute(() -> {
-            if (!query.equals(currentQuery)) startIndex = 0;
-            currentQuery = query;
-            skyrecipes$refreshSidePanel = true;
-            skyrecipes$requestSearch();
-        });
+    @Inject(method = "startSearch", at = @At("HEAD"), cancellable = true)
+    private void skyrecipes$submitSearch(CallbackInfo ci) {
+        // Let RRV build the index on its own pipeline (creative tabs/Polymer need the client thread).
+        if (ItemFilters.needsCache()) return;
+        ci.cancel();
+        skyrecipes$refreshSidePanel = true;
+        skyrecipes$requestSearch();
     }
 
-    @Inject(method = "updateDisplayedItems", at = @At("HEAD"), cancellable = true)
+    @Inject(method = "updateDisplayedItems()V", at = @At("HEAD"), cancellable = true)
     private void skyrecipes$refreshGrouping(CallbackInfo ci) {
         Minecraft.getInstance().execute(this::skyrecipes$requestSearch);
         ci.cancel();
@@ -53,19 +58,24 @@ public abstract class ItemViewSearchThreadingMixin extends AbstractRrvItemListOv
     private void skyrecipes$requestSearch() {
         if (skyrecipes$search == null) {
             skyrecipes$search = new LatestTaskRunner<>(SkyRecipesExecutors.worker(),
-                    task -> Minecraft.getInstance().execute(task), ItemViewSearch::compute,
-                    items -> {
-                        availableItems = items;
+                    task -> Minecraft.getInstance().execute(task),
+                    query -> new Result(query, ItemViewSearch.compute(query)),
+                    result -> {
+                        displayedQuery = result.query();
+                        availableItems = result.items();
                         updateSlots();
                         // Group expansion alone never refreshed the side panel in RRV.
                         // Retain this flag if a grouping request supersedes a pending search.
                         if (skyrecipes$refreshSidePanel) {
                             skyrecipes$refreshSidePanel = false;
-                            SidePanelOverlay.INSTANCE.updateSidePanelIndex(SidePanelOverlay.Reason.SEARCH);
+                            SidePanelOverlay.INSTANCE.updateDisplayedItems(SidePanelOverlay.Reason.SEARCH);
                         }
                         updateButtons();
                     }, failure -> SkyRecipes.LOGGER.error("RRV item search failed", failure));
         }
         skyrecipes$search.submit(currentQuery);
     }
+
+    @Unique
+    private record Result(String query, List<ItemStack> items) { }
 }

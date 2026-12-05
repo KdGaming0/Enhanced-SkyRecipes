@@ -295,12 +295,13 @@ public class SkyblockKatUpgradeClientRecipe extends AbstractSkyblockClientRecipe
         }
         if (recipeIndex < 0) return;
 
-        int slotCount = getType().getSlotCount();
-        var container = menu.getViewContainer();
-        int base = recipeIndex * slotCount;
-        container.setItem(base, input);
-        container.setItem(base + 7, output);
-        container.setItem(base + COIN_SLOT_INDEX, coinStack);
+        // RRV 9 gives every displayed recipe its own container, indexed by our placed slot ids.
+        var slots = menu.getSlotsByRecipe().get(recipeIndex);
+        if (slots == null || slots.isEmpty()) return;
+        var container = slots.getFirst().container;
+        container.setItem(0, input);
+        container.setItem(7, output);
+        container.setItem(COIN_SLOT_INDEX, coinStack);
     }
 
     private int computeOutputLevel(int inputLevel) {

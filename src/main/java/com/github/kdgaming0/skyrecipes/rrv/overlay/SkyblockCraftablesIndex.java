@@ -33,7 +33,7 @@ import java.util.Set;
  *
  * <p><b>Rebuild</b> runs once per data cycle on a pipeline worker (same place
  * {@code SkyblockRecipeCache} rebuilds). <b>Lookup</b> runs on RRV's background executor inside
- * {@code SidePanelOverlay.updateSidePanelIndex}; the result is memoized against the owned-item
+ * {@code SidePanelOverlay.updateDisplayedItems}; the result is memoized against the owned-item
  * snapshot so repeated calls (search keystrokes) cost one inventory scan and a map comparison.</p>
  */
 public final class SkyblockCraftablesIndex {
