@@ -2,6 +2,9 @@ package com.github.kdgaming0.skyrecipes.mixin.overlay;
 
 import cc.cassian.rrv.api.recipe.ItemView;
 import com.github.kdgaming0.skyrecipes.rrv.overlay.ItemExclusionCache;
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
@@ -67,6 +70,38 @@ public class ItemViewExclusionCacheMixin {
         if (cached != null) {
             cir.setReturnValue(cached);
         }
+    }
+
+    /**
+     * Works around an RRV 9 bug that hides every enchanted book and potion-based item.
+     *
+     * <p>RRV 9 folded exact-stack exclusions into the same predicate list as whole-item ones,
+     * and {@code isExcludedItem(ItemStack)} ends with {@code isExcludedItem(stack.getItem())},
+     * which tests every predicate against the <em>bare</em> template {@code new
+     * ItemStackTemplate(item)}. RRV's built-in "hide the plain enchanted book / potion / tipped
+     * arrow / suspicious stew" rules match that bare template, so every stack of those items is
+     * excluded regardless of its data (all SkyBlock books and potions). Verified in the 9.0.0
+     * and 9.0.1 bytecode; 8.11.3 used {@code EXCLUDED_ITEMS.contains(item)} here.</p>
+     *
+     * <p>For a stack carrying components the fallback adds nothing correct: the method's first
+     * check already ran every predicate against the stack's full template, and whole-item and
+     * tag predicates only look at the item, so they have already matched. Skipping it restores
+     * 8.11 semantics exactly. Plain stacks keep RRV's call. Remove once RRV fixes this.</p>
+     */
+    @WrapOperation(
+            method = "isExcludedItem(Lnet/minecraft/world/item/ItemStack;)Z",
+            at = @At(
+                    value = "INVOKE",
+                    target = "Lcc/cassian/rrv/api/recipe/ItemView;isExcludedItem(Lnet/minecraft/world/item/Item;)Z"
+            ),
+            require = 0
+    )
+    private static boolean skyrecipes$skipBareItemFallbackForDataStacks(Item item, Operation<Boolean> original,
+                                                                        ItemStack stack) {
+        if (!stack.getComponentsPatch().isEmpty()) {
+            return false;
+        }
+        return original.call(item);
     }
 
     /** Unreachable when the inject above serves a hit — RRV's body is then skipped. */

@@ -1,3 +1,8 @@
+# 0.6.3
+
+## Fixes
+- Enchanted books and SkyBlock potions show up in the item list again.
+
 # 0.6.2
 
 ## Fixes
