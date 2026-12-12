@@ -32,19 +32,19 @@ public final class DropsRecipeParser {
             Identifier recipeId = IdentifierUtil.skyRecipeId("drops/", item.internalName());
 
             List<SkyblockDropsClientRecipe.DropEntry> drops = new ArrayList<>();
-            String[] chances = new String[recipe.drops().size()];
-            int idx = 0;
             for (NeuRecipe.DropsRecipe.Drop drop : recipe.drops()) {
                 SlotRefParser.IngredientRef ref = SlotRefParser.parse(drop.id());
                 if (ref == null) continue;
 
+                int count = Math.max(1, ref.count());
+                int displayCount = count >= 1000 ? 1 : count;
                 NeuItem dropItem = SlotRefParser.resolve(ref, itemRegistry);
                 ItemStack stack = dropItem != null
-                        ? ItemStackBuilder.build(dropItem)
+                        ? ItemStackBuilder.build(dropItem, displayCount)
                         : ItemStack.EMPTY;
 
-                drops.add(new SkyblockDropsClientRecipe.DropEntry(stack, drop.id(), drop.chance()));
-                chances[idx++] = drop.chance();
+                drops.add(new SkyblockDropsClientRecipe.DropEntry(
+                        stack, drop.id(), drop.chance(), drop.extra(), count));
             }
 
             String name = recipe.name() != null ? recipe.name() : "";
@@ -61,7 +61,7 @@ public final class DropsRecipeParser {
                 sourceStack = ItemStack.EMPTY;
             }
 
-            return new SkyblockDropsClientRecipe(recipeId, name, render, sourceStack, drops, chances,
+            return new SkyblockDropsClientRecipe(recipeId, name, render, sourceStack, drops,
                     recipe.level(), recipe.xp(), recipe.combatXp(), recipe.coins(),
                     SkyblockIslandNames.displayName(recipe.panorama()), recipe.extra(),
                     findLoreValue(item.lore(), "Health"), findLoreValue(item.lore(), "Damage"),

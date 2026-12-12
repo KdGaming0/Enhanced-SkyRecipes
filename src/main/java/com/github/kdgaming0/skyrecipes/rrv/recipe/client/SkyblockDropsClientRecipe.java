@@ -28,6 +28,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.regex.Pattern;
 
 /**
  * Client-side drop recipe. Delegates mob-preview entity lifecycle to
@@ -39,9 +40,13 @@ public class SkyblockDropsClientRecipe extends AbstractSkyblockClientRecipe {
     private static final Set<String> LOGGED_UNRESOLVED = ConcurrentHashMap.newKeySet();
     private static final int WIKI_BUTTON_Y = 4;
     private static final int MOB_NAME_SIDE_CLEARANCE = 20;
+    private static final int DROP_GRID_ORIGIN_X = 4;
+    private static final int DROP_GRID_ORIGIN_Y = 62;
+    private static final int DROP_GRID_COLUMNS = 9;
+    private static final int DROP_SLOT_SPACING = 18;
+    private static final Pattern PLAIN_DROP_COUNT = Pattern.compile("(?i)^x\\d+(?:\\s*[-–]\\s*\\d+)?$");
 
     private final String mobName;
-    private final String[] chances;
     private final List<SlotContent> drops;
     /**
      * Result list used for RRV's recipe index only: the drops plus the source mob's own
@@ -54,20 +59,21 @@ public class SkyblockDropsClientRecipe extends AbstractSkyblockClientRecipe {
     private final MobPreviewController previewController;
     private final List<Component> hoverTooltip;
     @Nullable
-    private final RecipeViewMenu.AdditionalStackModifier[] chanceModifiers;
+    private final RecipeViewMenu.AdditionalStackModifier[] tooltipModifiers;
+    @Nullable
+    private final Component[] compactCountLabels;
     @Nullable
     private Component cachedMobName;
 
     public SkyblockDropsClientRecipe(Identifier id, String mobName, String renderRef,
                                      @Nullable ItemStack sourceStack,
-                                     List<DropEntry> drops, String[] chances,
+                                     List<DropEntry> drops,
                                      int level, int xp, int combatXp, int coins,
                                      String location, List<String> extra,
                                      String health, String damage,
                                      List<String> wikiUrls) {
         super(id, wikiUrls);
         this.mobName = mobName != null ? mobName : "";
-        this.chances = chances != null ? chances : new String[0];
         this.drops = buildDropsList(drops);
         this.results = buildResultsList(this.drops, sourceStack);
         this.hoverTooltip = buildHoverTooltip(this.mobName, level, xp, combatXp, coins,
@@ -77,7 +83,8 @@ public class SkyblockDropsClientRecipe extends AbstractSkyblockClientRecipe {
         MobPreview resolved = constants != null ? MobPreviewResolver.resolve(renderRef, constants) : null;
         if (resolved == null) logUnresolvedOnce(renderRef);
         this.previewController = new MobPreviewController(resolved);
-        this.chanceModifiers = buildChanceModifiers(drops);
+        this.tooltipModifiers = buildDropTooltipModifiers(drops);
+        this.compactCountLabels = buildCompactCountLabels(drops);
     }
 
     private static List<Component> buildHoverTooltip(String name, int level, int xp, int combatXp,
@@ -144,21 +151,64 @@ public class SkyblockDropsClientRecipe extends AbstractSkyblockClientRecipe {
     }
 
     @Nullable
-    private RecipeViewMenu.AdditionalStackModifier[] buildChanceModifiers(List<DropEntry> rawDrops) {
-        if (chances.length == 0) return null;
-        int limit = Math.min(chances.length, rawDrops.size());
+    private RecipeViewMenu.AdditionalStackModifier[] buildDropTooltipModifiers(List<DropEntry> rawDrops) {
+        if (rawDrops.isEmpty()) return null;
+        int limit = Math.min(rawDrops.size(), drops.size());
         RecipeViewMenu.AdditionalStackModifier[] mods = new RecipeViewMenu.AdditionalStackModifier[limit];
+        boolean any = false;
         for (int i = 0; i < limit; i++) {
-            String chance = chances[i];
-            if (chance == null || chance.isEmpty()) continue;
-            if (i >= drops.size() || drops.get(i).isEmpty()) continue;
-            Component line = Component.literal("§7Drop chance: §e§l" + chance);
+            if (drops.get(i).isEmpty()) continue;
+            DropEntry drop = rawDrops.get(i);
+            List<Component> lines = new ArrayList<>();
+            if (drop.chance() != null && !drop.chance().isEmpty()) {
+                lines.add(Component.literal("§7Drop chance: §e§l" + drop.chance()));
+            }
+            if (drop.count() >= 1000) {
+                lines.add(Component.literal("§7Amount: §e" + RecipeUiHelper.formatExact(drop.count())));
+            }
+            if (drop.extra() != null) {
+                for (String rawLine : drop.extra()) {
+                    if (rawLine == null || rawLine.isBlank()) continue;
+                    lines.add(formatDropExtraLine(rawLine));
+                }
+            }
+            if (lines.isEmpty()) continue;
+            List<Component> immutable = List.copyOf(lines);
             mods[i] = (_, tooltip) -> {
                 tooltip.addLast(Component.empty());
-                tooltip.addLast(line);
+                for (Component line : immutable) {
+                    tooltip.addLast(line);
+                }
             };
+            any = true;
         }
-        return mods;
+        return any ? mods : null;
+    }
+
+    private static Component formatDropExtraLine(String rawLine) {
+        if (rawLine.indexOf('§') >= 0) {
+            return LegacyStringParser.parse(rawLine);
+        }
+        String trimmed = rawLine.trim();
+        if (PLAIN_DROP_COUNT.matcher(trimmed).matches()) {
+            return Component.literal("§eDrop Count: §7" + trimmed);
+        }
+        return Component.literal(trimmed).withStyle(ChatFormatting.GRAY);
+    }
+
+    @Nullable
+    private Component[] buildCompactCountLabels(List<DropEntry> rawDrops) {
+        int limit = Math.min(rawDrops.size(), drops.size());
+        Component[] labels = null;
+        for (int i = 0; i < limit; i++) {
+            if (drops.get(i).isEmpty()) continue;
+            int count = rawDrops.get(i).count();
+            if (count >= 1000) {
+                if (labels == null) labels = new Component[limit];
+                labels[i] = Component.literal(RecipeUiHelper.formatCompactNumber(count));
+            }
+        }
+        return labels;
     }
 
     @Override
@@ -176,10 +226,10 @@ public class SkyblockDropsClientRecipe extends AbstractSkyblockClientRecipe {
                 ctx.bindOptionalSlot(i, drops.get(i), RecipeViewMenu.OptionalSlotRenderer.DEFAULT);
             }
         }
-        if (chanceModifiers != null) {
+        if (tooltipModifiers != null) {
             // RRV 9's bindSlots bridge throws for slot ids the type never placed.
-            for (int i = 0; i < chanceModifiers.length && i < slotCount; i++) {
-                RecipeViewMenu.AdditionalStackModifier mod = chanceModifiers[i];
+            for (int i = 0; i < tooltipModifiers.length && i < slotCount; i++) {
+                RecipeViewMenu.AdditionalStackModifier mod = tooltipModifiers[i];
                 if (mod != null) ctx.addAdditionalStackModifier(i, mod);
             }
         }
@@ -222,6 +272,21 @@ public class SkyblockDropsClientRecipe extends AbstractSkyblockClientRecipe {
     }
 
     @Override
+    public void renderOverlay(RecipeViewScreen screen, RecipePosition pos,
+                              GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
+        if (compactCountLabels == null) return;
+        var font = Minecraft.getInstance().font;
+        int slotCount = SkyblockDropsRecipeType.INSTANCE.getSlotCount();
+        for (int i = 0; i < compactCountLabels.length && i < slotCount; i++) {
+            Component label = compactCountLabels[i];
+            if (label == null) continue;
+            int slotX = DROP_GRID_ORIGIN_X + (i % DROP_GRID_COLUMNS) * DROP_SLOT_SPACING;
+            int slotY = DROP_GRID_ORIGIN_Y + (i / DROP_GRID_COLUMNS) * DROP_SLOT_SPACING;
+            RecipeUiHelper.drawSlotCount(graphics, font, label, slotX, slotY);
+        }
+    }
+
+    @Override
     @Nullable
     protected AbstractWidget placeButtons(RecipeViewScreen screen, RecipePosition pos) {
         return addWikiButton(screen, pos,
@@ -257,6 +322,7 @@ public class SkyblockDropsClientRecipe extends AbstractSkyblockClientRecipe {
                 pos.top() + mouseY);
     }
 
-    public record DropEntry(ItemStack stack, String internalName, String chance) {
+    public record DropEntry(ItemStack stack, String internalName, String chance,
+                            List<String> extra, int count) {
     }
 }

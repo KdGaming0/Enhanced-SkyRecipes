@@ -6,6 +6,7 @@
 
 ## Improvements
 - Added a "Go Back → To Sack of Sacks" button to the right of the Close button in Hypixel's Supercraft recipe menu.
+- Mob Drops now display drop amounts, drop count ranges (e.g., `x2-3`), and extra drop notes on slots and tooltips.
 
 # 0.6.3
 
