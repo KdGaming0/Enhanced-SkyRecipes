@@ -27,6 +27,8 @@
 
   "skyrecipes.midnightconfig.familyExpansionEnabled": "Show Recipe Paths",
   "skyrecipes.midnightconfig.familyExpansionEnabled.tooltip": "Recipe shows the selected tier and the family steps leading to it. Usage puts the next family upgrade first.",
+  "skyrecipes.midnightconfig.supercraftBackToSacks": "Supercraft Back to Sacks Button",
+  "skyrecipes.midnightconfig.supercraftBackToSacks.tooltip": "Adds a separate Sack of Sacks button to the right of the Close button in Hypixel's Supercraft recipe menu.",
 
   "skyrecipes.midnightconfig.groupTieredItems": "Group Tiered Items",
   "skyrecipes.midnightconfig.groupTieredItems.tooltip": "Collapse tiered SkyBlock items (minion tiers, pet rarities, enchantment levels, accessory upgrades, ...) into expandable stacks in the item list. Individual groups can be managed in RRV's Stack Groups screen.",

@@ -1,3 +1,8 @@
+# 0.6.4
+
+## Improvements
+- Added a "Go Back → To Sack of Sacks" button to the right of the Close button in Hypixel's Supercraft recipe menu.
+
 # 0.6.3
 
 ## Fixes

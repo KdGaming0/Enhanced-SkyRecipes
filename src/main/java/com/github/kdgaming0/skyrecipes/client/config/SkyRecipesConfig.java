@@ -48,6 +48,9 @@ public class SkyRecipesConfig extends MidnightConfig {
     @Entry(category = "ui")
     public static boolean familyExpansionEnabled = true;
 
+    @Entry(category = "ui")
+    public static boolean supercraftBackToSacks = true;
+
     // -----------------------------------------------------------------
     // RRV integration settings
     // -----------------------------------------------------------------

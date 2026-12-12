@@ -12,6 +12,7 @@
     "accessor.ItemViewOverlayAccessor",
     "accessor.StackGroupConfigAccessor",
     "accessor.StackGroupManagerAccessor",
+    "client.SupercraftBackButtonMixin",
     "overlay.CategoryButtonMixin",
     "overlay.EditBoxCalculatorRenderMixin",
     "overlay.ItemFiltersMixin",
