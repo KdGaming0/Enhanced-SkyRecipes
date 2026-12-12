@@ -1,7 +1,7 @@
 package com.github.kdgaming0.skyrecipes.rrv.recipe.type;
 
+import cc.cassian.rrv.api.recipe.SlotPlacementDefinition;
 import cc.cassian.rrv.common.ReliableRecipeViewer;
-import cc.cassian.rrv.common.recipe.inventory.RecipeViewMenu;
 import com.github.kdgaming0.skyrecipes.rrv.recipe.AbstractSkyblockRecipeType;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -24,12 +24,12 @@ public class SkyblockCraftingRecipeType extends AbstractSkyblockRecipeType {
     }
 
     @Override
-    public void placeSlots(RecipeViewMenu.SlotDefinition slotDefinition) {
+    public void placeSlots(SlotPlacementDefinition slotDefinition) {
         for (int y = 0; y < 3; y++) {
             for (int x = 0; x < 3; x++) {
-                slotDefinition.addItemSlot(x + y * 3, 4 + x * 18, 4 + y * 18);
+                slotDefinition.addItemSlot(4 + x * 18, 4 + y * 18);
             }
         }
-        slotDefinition.addItemSlot(9, 98, 22);
+        slotDefinition.addItemSlot(98, 22);
     }
 }

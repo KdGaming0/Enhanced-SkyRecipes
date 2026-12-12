@@ -15,6 +15,19 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(EditBox.class)
 public class EditBoxCalculatorRenderMixin {
 
+    //? if >=26.4 {
+    /*@Inject(method = "extractWidgetRenderState", at = @At("TAIL"))
+    private void skyrecipes$renderCalculatorPanel(GuiGraphicsExtractor guiGraphics, CallbackInfo ci) {
+        if (!((Object) this instanceof SearchBar searchbar)
+                || !(ItemViewOverlay.INSTANCE instanceof CalculatorSessionOwner owner)) {
+            return;
+        }
+        owner.skyrecipes$reconcileCalculatorConfig();
+        CalculatorPanelRenderer.render(
+                searchbar, owner.skyrecipes$getCalculatorSession(), guiGraphics,
+                guiGraphics.mouseX(), guiGraphics.mouseY());
+    }
+    *///?} else {
     @Inject(method = "extractWidgetRenderState", at = @At("TAIL"))
     private void skyrecipes$renderCalculatorPanel(GuiGraphicsExtractor guiGraphics,
                                                   int mouseX, int mouseY, float partialTicks,
@@ -27,4 +40,5 @@ public class EditBoxCalculatorRenderMixin {
         CalculatorPanelRenderer.render(
                 searchbar, owner.skyrecipes$getCalculatorSession(), guiGraphics, mouseX, mouseY);
     }
+    //?}
 }

@@ -75,7 +75,11 @@ public class HelperWidgetLookupMixin {
     private static ItemStack skyrecipes$hoveredProviderStack(AbstractContainerScreen<?> screen) {
         for (GuiEventListener child : screen.children()) {
             if (!(child instanceof HoveredItemStackProvider provider)) continue;
+            //? if >=26.4 {
+            /*if (child instanceof AbstractWidget widget && !widget.isVisible()) continue;
+            *///?} else {
             if (child instanceof AbstractWidget widget && !widget.visible) continue;
+            //?}
             ItemStack stack = provider.getFocusedItem();
             if (stack != null && !stack.isEmpty()) return stack;
         }

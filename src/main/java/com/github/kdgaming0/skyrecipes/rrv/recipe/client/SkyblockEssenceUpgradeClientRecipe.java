@@ -96,7 +96,7 @@ public class SkyblockEssenceUpgradeClientRecipe extends AbstractSkyblockClientRe
     }
 
     @Override
-    public void bindSlots(RecipeViewMenu.SlotFillContext ctx) {
+    protected void bindSlots(SlotBinder ctx) {
         ctx.bindSlot(0, SlotContent.of(inputItem));
 
         int slot = 1;

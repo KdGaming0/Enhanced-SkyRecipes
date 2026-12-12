@@ -83,7 +83,7 @@ public class SkyblockNpcShopClientRecipe extends AbstractSkyblockClientRecipe im
     }
 
     @Override
-    public void bindSlots(RecipeViewMenu.SlotFillContext ctx) {
+    protected void bindSlots(SlotBinder ctx) {
         for (int i = 0; i < costs.size() && i < 8; i++) {
             ctx.bindSlot(i, SlotContent.of(costs.get(i).stack()));
         }

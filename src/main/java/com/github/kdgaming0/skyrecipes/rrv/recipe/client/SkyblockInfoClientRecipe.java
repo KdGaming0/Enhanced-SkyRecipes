@@ -124,7 +124,7 @@ public class SkyblockInfoClientRecipe extends AbstractSkyblockClientRecipe {
     }
 
     @Override
-    public void bindSlots(RecipeViewMenu.SlotFillContext ctx) {
+    protected void bindSlots(SlotBinder ctx) {
         ctx.bindSlot(0, getDisplayItem());
     }
 

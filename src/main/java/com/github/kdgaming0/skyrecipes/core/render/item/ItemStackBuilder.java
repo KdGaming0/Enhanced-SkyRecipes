@@ -532,7 +532,11 @@ public final class ItemStackBuilder {
         if ((hideFlags & 128) != 0) hidden.add(DataComponents.TRIM);
 
         if (!hidden.isEmpty()) {
+            //? if >=26.4 {
+            /*stack.set(DataComponents.TOOLTIP_DISPLAY, new TooltipDisplay(current.splitLines(), current.hideTooltip(), hidden));
+            *///?} else {
             stack.set(DataComponents.TOOLTIP_DISPLAY, new TooltipDisplay(current.hideTooltip(), hidden));
+            //?}
         }
     }
 }

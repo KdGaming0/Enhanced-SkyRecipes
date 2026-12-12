@@ -20,11 +20,7 @@ import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
-//? if >=26.3 {
-/*import com.mojang.blaze3d.Blaze3D;
-*///?} else {
-import net.minecraft.util.Util;
-//?}
+import com.mojang.blaze3d.Blaze3D;
 import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.Nullable;
 import org.slf4j.Logger;
@@ -116,7 +112,7 @@ public class SkyblockFusionClientRecipe extends AbstractSkyblockClientRecipe {
     }
 
     @Override
-    public void bindSlots(RecipeViewMenu.SlotFillContext ctx) {
+    protected void bindSlots(SlotBinder ctx) {
         ctx.bindSlot(0, getOutputContent());
     }
 
@@ -341,11 +337,7 @@ public class SkyblockFusionClientRecipe extends AbstractSkyblockClientRecipe {
 
     private void openSkyShards() {
         try {
-            //? if >=26.3 {
-            /*Blaze3D.openUri(URI.create(SKYSHARDS_URL));
-            *///?} else {
-            Util.getPlatform().openUri(URI.create(SKYSHARDS_URL));
-            //?}
+            Blaze3D.openUri(URI.create(SKYSHARDS_URL));
         } catch (Exception e) {
             LOGGER.debug("Failed to open SkyShards URL", e);
         }

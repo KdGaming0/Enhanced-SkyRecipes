@@ -71,7 +71,11 @@ public final class CalculatorPanelRenderer {
 
     public static void render(SearchBar searchbar, CalculatorSession session,
                               GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
+        //? if >=26.4 {
+        /*if (!SkyRecipesConfig.calculatorEnabled || !session.isActive() || !searchbar.isVisible()) {
+        *///?} else {
         if (!SkyRecipesConfig.calculatorEnabled || !session.isActive() || !searchbar.visible) {
+        //?}
             return;
         }
         SearchBarCalculator.Calculation calculation = session.calculation();

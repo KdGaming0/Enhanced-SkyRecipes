@@ -12,7 +12,10 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 /** Publish helper exclusions before either initial layout or rendering of existing slots. */
 @Mixin(value = RRVExtendedContainerScreen.class, remap = false)
 public interface RrvScreenBlockingMixin {
-    @Inject(method = "extractOverlay", at = @At("HEAD"))
+    @Inject(
+            method = "extractOverlay(Lcc/cassian/rrv/common/overlay/AbstractRrvOverlay$InventoryPositionInfo;Lnet/minecraft/client/gui/GuiGraphicsExtractor;IIF)V",
+            at = @At("HEAD")
+    )
     private static void skyrecipes$syncBlocking(InventoryPositionInfo info, GuiGraphicsExtractor graphics,
                                                int mouseX, int mouseY, float partialTicks, CallbackInfo ci) {
         WidgetBlockingSync.beforeOverlay(info);

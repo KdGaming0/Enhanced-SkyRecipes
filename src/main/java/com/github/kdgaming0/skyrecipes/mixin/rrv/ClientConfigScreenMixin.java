@@ -57,7 +57,11 @@ public abstract class ClientConfigScreenMixin extends Screen {
      */
     @Redirect(
             method = "init",
+            //? if >=26.4 {
+            /*at = @At(value = "INVOKE", target = "Lcc/cassian/rrv/common/gui/ClientConfigScreen;addChild(Lnet/minecraft/client/gui/layouts/GridLayout$RowHelper;Ljava/lang/String;ILnet/minecraft/client/gui/components/AbstractCycleButton$OnValueChange;)V"),
+            *///?} else {
             at = @At(value = "INVOKE", target = "Lcc/cassian/rrv/common/gui/ClientConfigScreen;addChild(Lnet/minecraft/client/gui/layouts/GridLayout$RowHelper;Ljava/lang/String;ILnet/minecraft/client/gui/components/CycleButton$OnValueChange;)V"),
+            //?}
             require = 2,
             remap = false)
     private void skyrecipes$addDisabledWidthControl(

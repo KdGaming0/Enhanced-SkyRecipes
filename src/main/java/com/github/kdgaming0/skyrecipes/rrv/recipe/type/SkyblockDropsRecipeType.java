@@ -1,6 +1,6 @@
 package com.github.kdgaming0.skyrecipes.rrv.recipe.type;
 
-import cc.cassian.rrv.common.recipe.inventory.RecipeViewMenu;
+import cc.cassian.rrv.api.recipe.SlotPlacementDefinition;
 import com.github.kdgaming0.skyrecipes.rrv.recipe.AbstractSkyblockRecipeType;
 import com.github.kdgaming0.skyrecipes.core.util.IdentifierUtil;
 import net.minecraft.world.item.ItemStack;
@@ -23,9 +23,9 @@ public final class SkyblockDropsRecipeType extends AbstractSkyblockRecipeType {
     }
 
     @Override
-    public void placeSlots(RecipeViewMenu.SlotDefinition slotDefinition) {
+    public void placeSlots(SlotPlacementDefinition slotDefinition) {
         slotDefinition.setHighlightWithoutContents(false);
 
-        placeGrid(slotDefinition, 0, 6, 9, 4, 62, 18);
+        placeGrid(slotDefinition, 6, 9, 4, 62, 18);
     }
 }

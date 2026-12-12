@@ -69,8 +69,13 @@ public class ReforgeRarityTableWidget extends AbstractTextAreaWidget {
         // Decorative stat table — nothing meaningful to narrate.
     }
 
+    //? if >=26.4 {
+    /*@Override
+    protected void extractContents(GuiGraphicsExtractor graphics) {
+    *///?} else {
     @Override
     protected void extractContents(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
+    //?}
         for (Line line : lines) {
             int top = getInnerTop() + line.y();
             if (withinContentAreaTopBottom(top, top + LINE_HEIGHT)) {

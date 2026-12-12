@@ -1,6 +1,6 @@
 package com.github.kdgaming0.skyrecipes.rrv.recipe.type;
 
-import cc.cassian.rrv.common.recipe.inventory.RecipeViewMenu;
+import cc.cassian.rrv.api.recipe.SlotPlacementDefinition;
 import com.github.kdgaming0.skyrecipes.rrv.recipe.AbstractSkyblockRecipeType;
 import com.github.kdgaming0.skyrecipes.core.util.IdentifierUtil;
 import net.minecraft.world.item.ItemStack;
@@ -36,10 +36,10 @@ public class SkyblockEssenceUpgradeRecipeType extends AbstractSkyblockRecipeType
     }
 
     @Override
-    public void placeSlots(RecipeViewMenu.SlotDefinition slotDefinition) {
-        slotDefinition.addItemSlot(0, INPUT_X, INPUT_Y);
-        placeGrid(slotDefinition, 1, 2, MATERIAL_COLS,
+    public void placeSlots(SlotPlacementDefinition slotDefinition) {
+        slotDefinition.addItemSlot(INPUT_X, INPUT_Y);
+        placeGrid(slotDefinition, 2, MATERIAL_COLS,
                 MATERIAL_ORIGIN_X, MATERIAL_ORIGIN_Y, MATERIAL_SPACING);
-        slotDefinition.addItemSlot(7, OUTPUT_X, OUTPUT_Y);
+        slotDefinition.addItemSlot(OUTPUT_X, OUTPUT_Y);
     }
 }

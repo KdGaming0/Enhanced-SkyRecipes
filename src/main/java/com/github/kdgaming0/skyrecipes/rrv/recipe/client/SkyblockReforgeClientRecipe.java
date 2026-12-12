@@ -20,7 +20,11 @@ import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.renderer.PlayerSkinRenderCache;
+//? if >=26.4 {
+/*import net.minecraft.client.gui.GuiPipeline;
+*///?} else {
 import net.minecraft.client.renderer.RenderPipelines;
+//?}
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -188,7 +192,7 @@ public class SkyblockReforgeClientRecipe extends AbstractSkyblockClientRecipe
     }
 
     @Override
-    public void bindSlots(RecipeViewMenu.SlotFillContext ctx) {
+    protected void bindSlots(SlotBinder ctx) {
         if (!isBlacksmith && !stoneStack.isEmpty()) {
             ctx.bindSlot(0, SlotContent.of(stoneStack));
         }
@@ -263,7 +267,11 @@ public class SkyblockReforgeClientRecipe extends AbstractSkyblockClientRecipe
                              GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
         // Background texture
         Identifier bg = isBlacksmith ? TEXTURE_NPC : TEXTURE_ITEM;
+        //? if >=26.4 {
+        /*graphics.blit(GuiPipeline.TEXTURED, bg,
+        *///?} else {
         graphics.blit(RenderPipelines.GUI_TEXTURED, bg,
+        //?}
                 0, 0, 0, 0,
                 pos.width(), pos.height(),
                 pos.width(), pos.height());

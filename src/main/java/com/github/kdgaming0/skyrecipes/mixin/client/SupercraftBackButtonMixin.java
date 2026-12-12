@@ -3,6 +3,9 @@ package com.github.kdgaming0.skyrecipes.mixin.client;
 import com.github.kdgaming0.skyrecipes.client.hypixel.SupercraftBackButton;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+//? if >=26.4 {
+/*import net.minecraft.client.gui.components.inventory.SlotWidget;
+*///?}
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ContainerInput;
@@ -26,6 +29,50 @@ public abstract class SupercraftBackButtonMixin {
     @Final
     protected AbstractContainerMenu menu;
 
+    //? if >=26.4 {
+    /*@Shadow
+    protected abstract @Nullable SlotWidget getHoveredSlot();
+
+    @Inject(
+            method = "updateQuickCrafting(Lnet/minecraft/client/gui/components/inventory/SlotWidget;)V",
+            at = @At("TAIL")
+    )
+    private void skyrecipes$renderSupercraftSacksButton(SlotWidget slotWidget, CallbackInfo ci) {
+        if (slotWidget != null && SupercraftBackButton.isSacksButtonSlot(this.menu, slotWidget.slot())) {
+            slotWidget.overrideItemToRender(SupercraftBackButton.buttonIcon(), null);
+        }
+    }
+
+    @Inject(
+            method = "extractRenderState(Lnet/minecraft/client/gui/GuiGraphicsExtractor;)V",
+            at = @At("TAIL")
+    )
+    private void skyrecipes$renderSupercraftSacksTooltip(GuiGraphicsExtractor graphics, CallbackInfo ci) {
+        SlotWidget hovered = this.getHoveredSlot();
+        if (hovered != null
+                && this.menu.getCarried().isEmpty()
+                && SupercraftBackButton.isSacksButtonSlot(this.menu, hovered.slot())) {
+            graphics.setComponentTooltipForNextFrame(
+                    Minecraft.getInstance().font,
+                    SupercraftBackButton.buttonTooltip(),
+                    graphics.mouseX(),
+                    graphics.mouseY());
+        }
+    }
+
+    @Inject(
+            method = "slotClicked(Lnet/minecraft/client/gui/components/inventory/SlotWidget;IILnet/minecraft/world/inventory/ContainerInput;)V",
+            at = @At("HEAD"),
+            cancellable = true
+    )
+    private void skyrecipes$handleSupercraftSacksClick(SlotWidget slotWidget, int slotId, int button,
+                                                       ContainerInput input, CallbackInfo ci) {
+        if (slotWidget != null && SupercraftBackButton.isSacksButtonSlot(this.menu, slotWidget.slot())) {
+            SupercraftBackButton.onClick();
+            ci.cancel();
+        }
+    }
+    *///?} else {
     @Shadow
     @Nullable
     protected Slot hoveredSlot;
@@ -78,4 +125,5 @@ public abstract class SupercraftBackButtonMixin {
             ci.cancel();
         }
     }
+    //?}
 }

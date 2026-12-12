@@ -1,6 +1,6 @@
 package com.github.kdgaming0.skyrecipes.rrv.recipe.type;
 
-import cc.cassian.rrv.common.recipe.inventory.RecipeViewMenu;
+import cc.cassian.rrv.api.recipe.SlotPlacementDefinition;
 import com.github.kdgaming0.skyrecipes.rrv.recipe.AbstractSkyblockRecipeType;
 import com.github.kdgaming0.skyrecipes.core.util.IdentifierUtil;
 import net.minecraft.world.item.ItemStack;
@@ -30,12 +30,12 @@ public class SkyblockGardenMutationRecipeType extends AbstractSkyblockRecipeType
     }
 
     @Override
-    public void placeSlots(RecipeViewMenu.SlotDefinition slotDefinition) {
+    public void placeSlots(SlotPlacementDefinition slotDefinition) {
         // Slot 0: surface block icon
-        slotDefinition.addItemSlot(0, SURFACE_SLOT_X, SURFACE_SLOT_Y);
+        slotDefinition.addItemSlot(SURFACE_SLOT_X, SURFACE_SLOT_Y);
 
         // Slots 1–36: 6×6 grid
-        placeGrid(slotDefinition, 1, GRID_SIZE, GRID_SIZE,
+        placeGrid(slotDefinition, GRID_SIZE, GRID_SIZE,
                 GRID_ORIGIN_X, GRID_ORIGIN_Y, SLOT_SIZE);
     }
 }

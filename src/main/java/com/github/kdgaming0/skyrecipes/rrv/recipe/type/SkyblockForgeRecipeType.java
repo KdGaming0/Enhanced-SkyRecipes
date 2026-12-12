@@ -1,6 +1,6 @@
 package com.github.kdgaming0.skyrecipes.rrv.recipe.type;
 
-import cc.cassian.rrv.common.recipe.inventory.RecipeViewMenu;
+import cc.cassian.rrv.api.recipe.SlotPlacementDefinition;
 import com.github.kdgaming0.skyrecipes.rrv.recipe.AbstractSkyblockRecipeType;
 import com.github.kdgaming0.skyrecipes.core.util.IdentifierUtil;
 import net.minecraft.world.item.ItemStack;
@@ -20,16 +20,16 @@ public class SkyblockForgeRecipeType extends AbstractSkyblockRecipeType {
     }
 
     @Override
-    public void placeSlots(RecipeViewMenu.SlotDefinition slotDefinition) {
+    public void placeSlots(SlotPlacementDefinition slotDefinition) {
         // Row 1: 4 input slots
         for (int i = 0; i < 4; i++) {
-            slotDefinition.addItemSlot(i, 4 + i * 18, 4);
+            slotDefinition.addItemSlot(4 + i * 18, 4);
         }
         // Row 2: 4 input slots
         for (int i = 0; i < 4; i++) {
-            slotDefinition.addItemSlot(4 + i, 4 + i * 18, 22);
+            slotDefinition.addItemSlot(4 + i * 18, 22);
         }
         // Output
-        slotDefinition.addItemSlot(8, 105, 13);
+        slotDefinition.addItemSlot(105, 13);
     }
 }

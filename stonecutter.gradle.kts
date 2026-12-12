@@ -3,7 +3,7 @@ plugins {
     id("me.modmuss50.mod-publish-plugin") version "2.2.1" apply false
 }
 
-stonecutter active "26.2"
+stonecutter active "26.3"
 
 // See https://stonecutter.kikugie.dev/wiki/config/params
 stonecutter parameters {
@@ -13,7 +13,7 @@ stonecutter parameters {
     dependencies["fapi"] = node.project.property("deps.fabric_api") as String
 }
 
-val releaseVersions = listOf("26.2", "26.3")
+val releaseVersions = listOf("26.3", "26.4")
 
 stonecutter tasks {
     order("publishMods")

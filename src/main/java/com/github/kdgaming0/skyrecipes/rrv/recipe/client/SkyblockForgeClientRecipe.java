@@ -10,7 +10,11 @@ import com.github.kdgaming0.skyrecipes.rrv.recipe.type.SkyblockForgeRecipeType;
 import com.github.kdgaming0.skyrecipes.rrv.recipe.util.RecipeUiHelper;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+//? if >=26.4 {
+/*import net.minecraft.client.gui.GuiPipeline;
+*///?} else {
 import net.minecraft.client.renderer.RenderPipelines;
+//?}
 import net.minecraft.network.chat.Component;
 import com.github.kdgaming0.skyrecipes.core.util.IdentifierUtil;
 import net.minecraft.resources.Identifier;
@@ -51,7 +55,7 @@ public class SkyblockForgeClientRecipe extends AbstractSkyblockClientRecipe {
     }
 
     @Override
-    public void bindSlots(RecipeViewMenu.SlotFillContext ctx) {
+    protected void bindSlots(SlotBinder ctx) {
         for (int i = 0; i < inputs.size() && i < 8; i++) {
             ctx.bindSlot(i, SlotContent.of(inputs.get(i).stack()));
         }
@@ -84,7 +88,11 @@ public class SkyblockForgeClientRecipe extends AbstractSkyblockClientRecipe {
     public void renderRecipe(RecipeViewScreen screen, RecipePosition pos,
                              GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
         int flameProgress = Math.round(flameTicker.getProgress() * FLAME_SIZE);
+        //? if >=26.4 {
+        /*graphics.blit(GuiPipeline.TEXTURED, RRV_WIDGETS,
+        *///?} else {
         graphics.blit(RenderPipelines.GUI_TEXTURED, RRV_WIDGETS,
+        //?}
                 FLAME_X, FLAME_Y + (FLAME_SIZE - flameProgress),
                 0, FLAME_SIZE - flameProgress,
                 FLAME_SIZE, flameProgress, 128, 128);

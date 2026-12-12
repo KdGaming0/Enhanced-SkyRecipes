@@ -133,7 +133,11 @@ public final class WidgetBlockingSync {
         if (broken) return false;
         try {
             if (widget != null) {
+                //? if >=26.4 {
+                /*if (!widget.isVisible()) {
+                *///?} else {
                 if (!widget.visible) {
+                //?}
                     return clearBlocking();
                 }
                 return syncBounds(widget.getX(), widget.getY(), widget.getWidth(), widget.getHeight());

@@ -134,7 +134,7 @@ public class SkyblockKatUpgradeClientRecipe extends AbstractSkyblockClientRecipe
     }
 
     @Override
-    public void bindSlots(RecipeViewMenu.SlotFillContext ctx) {
+    protected void bindSlots(SlotBinder ctx) {
         ctx.bindSlot(0, SlotContent.of(input));
         // Coin always occupies slot 1 (top-left of material grid)
         ctx.bindSlot(COIN_SLOT_INDEX, SlotContent.of(coinStack));

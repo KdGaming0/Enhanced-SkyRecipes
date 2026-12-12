@@ -10,8 +10,8 @@ SkyRecipes is a Fabric client mod for Minecraft that adds a SkyBlock recipe/item
 
 Uses **Stonecutter** (multi-Minecraft-version Gradle plugin) + **Loom**. Don't run plain `./gradlew build` from repo root for iteration — Stonecutter manages per-version subprojects under `versions/<mc_version>/`.
 
-- Versions: `26.2` and `26.3` (`settings.gradle.kts`, `releaseVersions` in `stonecutter.gradle.kts`). Source is committed in the `26.2` (VCS) form; version-specific code uses inline `//? if >=26.3 {` conditions.
-- `./gradlew :<ver>:build` — build one version (e.g. `:26.3:build`)
+- Versions: `26.3` and `26.4` (`settings.gradle.kts`, `releaseVersions` in `stonecutter.gradle.kts`). Source is committed in the `26.3` (VCS) form; version-specific code uses inline `//? if >=26.4 {` conditions.
+- `./gradlew :<ver>:build` — build one version (e.g. `:26.4:build`)
 - `./gradlew :<ver>:runClient` — launch a dev client (shared `run/` dir across versions)
 - `./gradlew :<ver>:compileJava` — quick compile check while iterating
 - 26.3 renumbered mouse buttons (left 1, right 3): compare `button()` against `InputConstants.MOUSE_BUTTON_*`, never literals.

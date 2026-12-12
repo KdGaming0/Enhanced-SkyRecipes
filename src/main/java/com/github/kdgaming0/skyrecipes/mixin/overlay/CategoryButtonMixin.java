@@ -176,7 +176,11 @@ public class CategoryButtonMixin {
         }
 
         for (CategoryIconButton btn : skyrecipes$categoryButtons) {
+            //? if >=26.4 {
+            /*btn.setVisible(visible);
+            *///?} else {
             btn.visible = visible;
+            //?}
         }
     }
 }

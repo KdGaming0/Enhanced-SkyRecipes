@@ -41,7 +41,7 @@ public class SkyblockTradeClientRecipe extends AbstractSkyblockClientRecipe {
     }
 
     @Override
-    public void bindSlots(RecipeViewMenu.SlotFillContext ctx) {
+    protected void bindSlots(SlotBinder ctx) {
         ctx.bindSlot(0, SlotContent.of(input));
         ctx.bindSlot(1, SlotContent.of(output));
     }

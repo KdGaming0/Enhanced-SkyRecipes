@@ -167,8 +167,9 @@ public class SkyblockDropsClientRecipe extends AbstractSkyblockClientRecipe {
     }
 
     @Override
-    public void bindSlots(RecipeViewMenu.SlotFillContext ctx) {
-        for (int i = 0; i < drops.size() && i < getType().getSlotCount(); i++) {
+    protected void bindSlots(SlotBinder ctx) {
+        int slotCount = SkyblockDropsRecipeType.INSTANCE.getSlotCount();
+        for (int i = 0; i < drops.size() && i < slotCount; i++) {
             if (i < 9) {
                 ctx.bindSlot(i, drops.get(i));
             } else {
@@ -177,7 +178,7 @@ public class SkyblockDropsClientRecipe extends AbstractSkyblockClientRecipe {
         }
         if (chanceModifiers != null) {
             // RRV 9's bindSlots bridge throws for slot ids the type never placed.
-            for (int i = 0; i < chanceModifiers.length && i < getType().getSlotCount(); i++) {
+            for (int i = 0; i < chanceModifiers.length && i < slotCount; i++) {
                 RecipeViewMenu.AdditionalStackModifier mod = chanceModifiers[i];
                 if (mod != null) ctx.addAdditionalStackModifier(i, mod);
             }

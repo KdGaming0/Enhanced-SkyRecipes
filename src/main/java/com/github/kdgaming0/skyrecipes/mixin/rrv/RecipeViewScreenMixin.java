@@ -118,7 +118,11 @@ public class RecipeViewScreenMixin {
     @Inject(method = "checkGui", at = @At("RETURN"))
     private void hideShareButtons(CallbackInfo ci) {
         for (Button btn : ((RecipeViewScreen) (Object) this).shareButtons) {
+            //? if >=26.4 {
+            /*btn.setVisible(false);
+            *///?} else {
             btn.visible = false;
+            //?}
         }
     }
 

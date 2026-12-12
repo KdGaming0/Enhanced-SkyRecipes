@@ -5,7 +5,11 @@ import net.minecraft.client.gui.components.AbstractButton;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
 import net.minecraft.client.input.InputWithModifiers;
+//? if >=26.4 {
+/*import net.minecraft.client.gui.GuiPipeline;
+*///?} else {
 import net.minecraft.client.renderer.RenderPipelines;
+//?}
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.ARGB;
@@ -85,12 +89,21 @@ public final class CategoryIconButton extends AbstractButton {
         pressHandler.onPress(this);
     }
 
+    //? if >=26.4 {
+    /*@Override
+    protected void extractContents(GuiGraphicsExtractor graphics) {
+        Identifier sprite = resolveSprite(isHighlighted());
+        graphics.blitSprite(GuiPipeline.TEXTURED, sprite, getX(), getY(), width, height,
+                ARGB.white(alpha));
+    }
+    *///?} else {
     @Override
     protected void extractContents(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
         Identifier sprite = resolveSprite(isHoveredOrFocused());
         graphics.blitSprite(RenderPipelines.GUI_TEXTURED, sprite, getX(), getY(), width, height,
                 ARGB.white(alpha));
     }
+    //?}
 
     @Override
     protected void updateWidgetNarration(@NonNull NarrationElementOutput output) {

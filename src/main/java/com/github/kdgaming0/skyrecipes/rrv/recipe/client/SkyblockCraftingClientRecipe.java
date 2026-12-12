@@ -63,7 +63,7 @@ public class SkyblockCraftingClientRecipe extends AbstractSkyblockClientRecipe {
     }
 
     @Override
-    public void bindSlots(RecipeViewMenu.SlotFillContext ctx) {
+    protected void bindSlots(SlotBinder ctx) {
         for (Map.Entry<Integer, SlotContent> e : ingredients.entrySet()) {
             ctx.bindSlot(e.getKey(), e.getValue());
         }

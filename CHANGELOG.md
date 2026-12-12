@@ -1,4 +1,8 @@
-# 0.6.4
+# 0.7.0
+
+## Compatibility
+- Added support for Minecraft 26.4.
+- Dropped support for Minecraft 26.2. SkyRecipes now supports Minecraft 26.3 and 26.4.
 
 ## Improvements
 - Added a "Go Back → To Sack of Sacks" button to the right of the Close button in Hypixel's Supercraft recipe menu.

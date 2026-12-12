@@ -1,6 +1,6 @@
 package com.github.kdgaming0.skyrecipes.rrv.recipe.type;
 
-import cc.cassian.rrv.common.recipe.inventory.RecipeViewMenu;
+import cc.cassian.rrv.api.recipe.SlotPlacementDefinition;
 import com.github.kdgaming0.skyrecipes.rrv.recipe.AbstractSkyblockRecipeType;
 import com.github.kdgaming0.skyrecipes.core.util.IdentifierUtil;
 import net.minecraft.world.item.ItemStack;
@@ -17,10 +17,10 @@ public class SkyblockNpcShopRecipeType extends AbstractSkyblockRecipeType {
     }
 
     @Override
-    public void placeSlots(RecipeViewMenu.SlotDefinition slotDefinition) {
+    public void placeSlots(SlotPlacementDefinition slotDefinition) {
         // 2 rows × 4 columns of cost slots
-        placeGrid(slotDefinition, 0, 2, 4, 29, 14, 18);
+        placeGrid(slotDefinition, 2, 4, 29, 14, 18);
         // Result slot — 18×18 centered in 28×28 box at (128, 21)
-        slotDefinition.addItemSlot(8, 133, 24);
+        slotDefinition.addItemSlot(133, 24);
     }
 }

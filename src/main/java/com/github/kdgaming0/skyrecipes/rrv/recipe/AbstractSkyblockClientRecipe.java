@@ -1,7 +1,11 @@
 package com.github.kdgaming0.skyrecipes.rrv.recipe;
 
 import cc.cassian.rrv.api.recipe.ReliableClientRecipe;
+import cc.cassian.rrv.api.recipe.SlotBuilder;
+import cc.cassian.rrv.api.recipe.SlotPlacementDefinition;
+import cc.cassian.rrv.common.recipe.inventory.RecipeViewMenu;
 import cc.cassian.rrv.common.recipe.inventory.RecipeViewScreen;
+import cc.cassian.rrv.common.recipe.inventory.SlotContent;
 import com.github.kdgaming0.skyrecipes.rrv.recipe.util.RecipeUiHelper;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.AbstractWidget;
@@ -9,11 +13,7 @@ import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
-//? if >=26.3 {
-/*import com.mojang.blaze3d.Blaze3D;
-*///?} else {
-import net.minecraft.util.Util;
-//?}
+import com.mojang.blaze3d.Blaze3D;
 import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.Nullable;
 import org.slf4j.Logger;
@@ -60,6 +60,38 @@ public abstract class AbstractSkyblockClientRecipe implements ReliableClientReci
     @Override
     public final Identifier getId() {
         return id;
+    }
+
+    @Override
+    public void addSlots(SlotPlacementDefinition def) {
+        if (getType() instanceof AbstractSkyblockRecipeType type) {
+            type.placeSlots(def);
+        }
+        bindSlots(new SlotBinder(def));
+    }
+
+    protected abstract void bindSlots(SlotBinder ctx);
+
+    protected static final class SlotBinder {
+        private final SlotPlacementDefinition def;
+
+        SlotBinder(SlotPlacementDefinition def) {
+            this.def = def;
+        }
+
+        public void bindSlot(int slotId, SlotContent content) {
+            new SlotBuilder(def, slotId).bindSlot(content);
+        }
+
+        public void bindOptionalSlot(int slotId, SlotContent content,
+                                     RecipeViewMenu.OptionalSlotRenderer renderer) {
+            new SlotBuilder(def, slotId).bindSlot(content).bindOptionalSlot(renderer);
+        }
+
+        public void addAdditionalStackModifier(int slotId,
+                                               RecipeViewMenu.AdditionalStackModifier modifier) {
+            new SlotBuilder(def, slotId).addAdditionalStackModifier(modifier);
+        }
     }
 
     @Override
@@ -204,11 +236,7 @@ public abstract class AbstractSkyblockClientRecipe implements ReliableClientReci
         int btnY = pos.top() + relY;
         wikiButton = Button.builder(Component.literal("W"), b -> {
                     try {
-                        //? if >=26.3 {
-                        /*Blaze3D.openUri(URI.create(url));
-                        *///?} else {
-                        Util.getPlatform().openUri(URI.create(url));
-                        //?}
+                        Blaze3D.openUri(URI.create(url));
                     } catch (Exception e) {
                         LOGGER.debug("Failed to open wiki URL: {}", url, e);
                     }

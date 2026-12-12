@@ -4,7 +4,12 @@ import com.github.kdgaming0.skyrecipes.SkyRecipes;
 import com.github.kdgaming0.skyrecipes.core.registry.ConstantsRegistry;
 import com.mojang.blaze3d.platform.NativeImage;
 import net.minecraft.client.Minecraft;
+//? if >=26.4 {
+/*import net.minecraft.client.renderer.texture.ExternalTextureProvider;
+import net.minecraft.client.renderer.texture.TextureResources;
+*///?} else {
 import net.minecraft.client.renderer.texture.DynamicTexture;
+//?}
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.ARGB;
 import org.slf4j.Logger;
@@ -25,6 +30,9 @@ public final class MobSkinRegistry {
 
     private static final Logger LOGGER = LoggerFactory.getLogger(MobSkinRegistry.class);
     private static final Map<String, Identifier> CACHE = new ConcurrentHashMap<>();
+    //? if >=26.4 {
+    /*private static final Map<Identifier, TextureResources> TEXTURE_RESOURCES = new ConcurrentHashMap<>();
+    *///?}
     private static final Map<String, Boolean> FAILED = new ConcurrentHashMap<>();
     private static final String PREFIX = "skyrecipes/mobskin/";
 
@@ -69,8 +77,20 @@ public final class MobSkinRegistry {
             }
             image = processSkin(image);
             Identifier id = Identifier.fromNamespaceAndPath("skyrecipes", PREFIX + normalizePath(skinPath));
+            //? if >=26.4 {
+            /*TextureResources resources;
+            try (NativeImage processed = image) {
+                resources = TextureResources.from2dImage(() -> "MobSkin[" + skinPath + "]", processed);
+            }
+            Minecraft.getInstance().getTextureManager().registerProvider(id, new ExternalTextureProvider(resources));
+            TextureResources previous = TEXTURE_RESOURCES.put(id, resources);
+            if (previous != null) {
+                previous.close();
+            }
+            *///?} else {
             DynamicTexture texture = new DynamicTexture(() -> "MobSkin[" + skinPath + "]", image);
             Minecraft.getInstance().getTextureManager().register(id, texture);
+            //?}
             CACHE.put(skinPath, id);
             return id;
         } catch (Exception e) {
@@ -87,8 +107,20 @@ public final class MobSkinRegistry {
     public static void clear() {
         for (Identifier id : CACHE.values()) {
             Minecraft.getInstance().getTextureManager().release(id);
+            //? if >=26.4 {
+            /*TextureResources resources = TEXTURE_RESOURCES.remove(id);
+            if (resources != null) {
+                resources.close();
+            }
+            *///?}
         }
         CACHE.clear();
+        //? if >=26.4 {
+        /*for (TextureResources resources : TEXTURE_RESOURCES.values()) {
+            resources.close();
+        }
+        TEXTURE_RESOURCES.clear();
+        *///?}
         FAILED.clear();
     }
 
