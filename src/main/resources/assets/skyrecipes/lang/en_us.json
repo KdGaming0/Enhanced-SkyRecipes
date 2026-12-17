@@ -68,6 +68,25 @@
   "skyrecipes.midnightconfig.rrvSidePanelWidthPercent": "Side Panel Width",
   "skyrecipes.midnightconfig.rrvSidePanelWidthPercent.tooltip": "Sets the RRV side-panel overlay width as a percentage of the available space beside the inventory.",
 
+  "skyrecipes.midnightconfig.itemHighlightStyle": "Item Highlight Style",
+  "skyrecipes.midnightconfig.itemHighlightStyle.tooltip": "How matching inventory slots are highlighted when double-click search highlighting is active.",
+  "skyrecipes.midnightconfig.enum.ItemHighlightStyle.DIM_ONLY": "Dim Only (Default)",
+  "skyrecipes.midnightconfig.enum.ItemHighlightStyle.BORDER": "Border",
+  "skyrecipes.midnightconfig.enum.ItemHighlightStyle.FILL": "Fill",
+  "skyrecipes.midnightconfig.enum.ItemHighlightStyle.BORDER_AND_FILL": "Border + Fill",
+
+  "skyrecipes.midnightconfig.itemHighlightColor": "Highlight Color",
+  "skyrecipes.midnightconfig.itemHighlightColor.tooltip": "Color used for matching slot borders and fills.",
+
+  "skyrecipes.midnightconfig.itemHighlightOpacity": "Highlight Fill Opacity",
+  "skyrecipes.midnightconfig.itemHighlightOpacity.tooltip": "Opacity percentage for the colored fill over matching slots.",
+
+  "skyrecipes.midnightconfig.itemHighlightPulse": "Pulse Highlight",
+  "skyrecipes.midnightconfig.itemHighlightPulse.tooltip": "Smoothly pulses the highlight on matching slots to make them easier to spot.",
+
+  "skyrecipes.midnightconfig.itemHighlightDimOpacity": "Non-Matching Dim Opacity",
+  "skyrecipes.midnightconfig.itemHighlightDimOpacity.tooltip": "How much to darken non-matching and empty slots (0% disables darkening).",
+
   "skyrecipes.rrv.max_width_controlled_by_skyrecipes": "SkyRecipes uses percentage-based overlay widths. Configure them in SkyRecipes Settings.",
 
   "skyrecipes.midnightconfig.dataRefreshIntervalMinutes": "Data Refresh Interval",

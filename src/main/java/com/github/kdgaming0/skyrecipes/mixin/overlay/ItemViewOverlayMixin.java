@@ -20,6 +20,7 @@ import com.github.kdgaming0.skyrecipes.mixin.accessor.AbstractRrvItemListOverlay
 import com.github.kdgaming0.skyrecipes.mixin.accessor.CustomDataAccessor;
 import com.github.kdgaming0.skyrecipes.mixin.accessor.ItemViewOverlayAccessor;
 import com.github.kdgaming0.skyrecipes.rrv.overlay.DimQuadEmitter;
+import com.github.kdgaming0.skyrecipes.rrv.overlay.SlotHighlightRenderer;
 import com.github.kdgaming0.skyrecipes.rrv.plugin.SkyRecipesClientPlugin;
 import com.github.kdgaming0.skyrecipes.rrv.recipe.ShardGuiResolver;
 import net.fabricmc.fabric.api.client.screen.v1.ScreenEvents;
@@ -93,8 +94,6 @@ public class ItemViewOverlayMixin implements CalculatorSessionOwner {
 
     @Unique
     private static final int SLOT_SIZE = 18;
-    @Unique
-    private static final int DIM_OVERLAY_COLOR = 0x80000000;
     // -- Per-frame cache for filtered item sets --------------------------------
     @Unique
     private static String cachedQuery = null;
@@ -313,11 +312,6 @@ public class ItemViewOverlayMixin implements CalculatorSessionOwner {
         }
     }
 
-    @Unique
-    private static DimQuadEmitter skyrecipes$dimEmitter() {
-        return new DimQuadEmitter(SLOT_SIZE, DIM_OVERLAY_COLOR);
-    }
-
     /**
      * Blank-query highlighting: dims the empty slots and nothing else.
      *
@@ -344,10 +338,14 @@ public class ItemViewOverlayMixin implements CalculatorSessionOwner {
     @Unique
     private static void skyrecipes$dimEmptySlotsOnly(AbstractContainerScreen<?> screen,
                                                      GuiGraphicsExtractor guiGraphics) {
+        int dimColor = SlotHighlightRenderer.computeDimColor();
+        if (dimColor == 0) {
+            return;
+        }
         int left = OverlayManager.INSTANCE.currentInfo().leftPos() - 1;
         int top = OverlayManager.INSTANCE.currentInfo().topPos() - 1;
 
-        DimQuadEmitter emitter = skyrecipes$dimEmitter();
+        DimQuadEmitter emitter = new DimQuadEmitter(SLOT_SIZE, dimColor);
         guiGraphics.pose().pushMatrix();
         guiGraphics.pose().translate(left, top);
         for (Slot slot : screen.getMenu().slots) {
@@ -595,10 +593,15 @@ public class ItemViewOverlayMixin implements CalculatorSessionOwner {
             slotMatchCache.clear();
         }
 
+        SlotHighlightRenderer renderer = new SlotHighlightRenderer(SLOT_SIZE);
+        if (!renderer.hasAnyEffect()) {
+            ci.cancel();
+            return;
+        }
+
         int left = OverlayManager.INSTANCE.currentInfo().leftPos() - 1;
         int top = OverlayManager.INSTANCE.currentInfo().topPos() - 1;
 
-        DimQuadEmitter emitter = skyrecipes$dimEmitter();
         guiGraphics.pose().pushMatrix();
         guiGraphics.pose().translate(left, top);
 
@@ -608,7 +611,7 @@ public class ItemViewOverlayMixin implements CalculatorSessionOwner {
             }
 
             if (slot.getItem().isEmpty()) {
-                emitter.add(guiGraphics, slot.x, slot.y);
+                renderer.addDim(guiGraphics, slot.x, slot.y);
                 continue;
             }
 
@@ -649,12 +652,14 @@ public class ItemViewOverlayMixin implements CalculatorSessionOwner {
                 slotMatchCache.put(slotStack, matched);
             }
 
-            if (!matched) {
-                emitter.add(guiGraphics, slot.x, slot.y);
+            if (matched) {
+                renderer.addMatch(guiGraphics, slot.x, slot.y);
+            } else {
+                renderer.addDim(guiGraphics, slot.x, slot.y);
             }
         }
 
-        emitter.flush(guiGraphics);
+        renderer.flush(guiGraphics);
         guiGraphics.pose().popMatrix();
         ci.cancel();
     }

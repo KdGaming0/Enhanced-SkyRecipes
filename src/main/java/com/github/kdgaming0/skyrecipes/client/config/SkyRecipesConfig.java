@@ -96,6 +96,21 @@ public class SkyRecipesConfig extends MidnightConfig {
     @Entry(category = "rrv", isSlider = true, min = 25, max = 100, precision = 1)
     public static int rrvSidePanelWidthPercent = 100;
 
+    @Entry(category = "rrv")
+    public static ItemHighlightStyle itemHighlightStyle = ItemHighlightStyle.DIM_ONLY;
+
+    @Entry(category = "rrv", isColor = true)
+    public static String itemHighlightColor = "#FFFF55";
+
+    @Entry(category = "rrv", isSlider = true, min = 10, max = 100, precision = 1)
+    public static int itemHighlightOpacity = 45;
+
+    @Entry(category = "rrv")
+    public static boolean itemHighlightPulse = false;
+
+    @Entry(category = "rrv", isSlider = true, min = 0, max = 100, precision = 1)
+    public static int itemHighlightDimOpacity = 50;
+
     // -----------------------------------------------------------------
     // Data settings
     // -----------------------------------------------------------------
@@ -116,5 +131,12 @@ public class SkyRecipesConfig extends MidnightConfig {
         ADAPTIVE,
         FULL,
         COMPACT
+    }
+
+    public enum ItemHighlightStyle {
+        DIM_ONLY,
+        BORDER,
+        FILL,
+        BORDER_AND_FILL
     }
 }

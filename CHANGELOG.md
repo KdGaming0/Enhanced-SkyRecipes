@@ -7,6 +7,7 @@
 ## Improvements
 - Added a "Go Back → To Sack of Sacks" button to the right of the Close button in Hypixel's Supercraft recipe menu.
 - Mob Drops now display drop amounts, drop count ranges (e.g., `x2-3`), and extra drop notes on slots and tooltips.
+- Added configurable inventory search highlighting in SkyRecipes Settings (RRV tab): highlight matching slots with a colored border, fill, or both, pick a custom color and opacity, optionally pulse matches, and adjust or disable dimming on non-matching slots.
 
 # 0.6.3
 
