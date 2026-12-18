@@ -27,8 +27,9 @@ tasks.register("publishToAllPlatforms") {
 
 gradle.projectsEvaluated {
     releaseVersions.zipWithNext().forEach { (prev, next) ->
-        project(":$next").tasks.matching { it.name == "publishMods" }.configureEach {
-            mustRunAfter(project(":$prev").tasks.matching { it.name == "publishMods" })
+        val prevPublish = project(":$prev").tasks.matching { it.name == "publishMods" }
+        project(":$next").tasks.matching { it.name.startsWith("publish") }.configureEach {
+            mustRunAfter(prevPublish)
         }
     }
 }
